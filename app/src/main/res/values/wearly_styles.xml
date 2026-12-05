@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Общая тема приложения -->
+
+    <style name="Theme.WearlyPrototype"
+        parent="Theme.AppCompat.Light.NoActionBar">
+
+        <item name="colorPrimary">
+            @color/wearly_primary
+        </item>
+
+        <item name="colorPrimaryDark">
+            @color/wearly_dark
+        </item>
+
+        <item name="colorAccent">
+            @color/wearly_primary
+        </item>
+
+        <item name="android:windowBackground">
+            @color/wearly_background
+        </item>
+
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="android:windowLightNavigationBar">true</item>
+
+    </style>
+
+    <!-- Основной контейнер экрана -->
+
+    <style name="WearlyScreen">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">match_parent</item>
+
+        <item name="android:orientation">vertical</item>
+
+        <item name="android:padding">16dp</item>
+
+        <item name="android:background">
+            @color/wearly_background
+        </item>
+
+    </style>
+
+    <!-- Контейнер внутри ScrollView -->
+
+    <style name="WearlyForm">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:orientation">vertical</item>
+
+        <item name="android:padding">20dp</item>
+
+        <item name="android:background">
+            @color/wearly_background
+        </item>
+
+    </style>
+
+    <!-- Заголовок -->
+
+    <style name="WearlyTitle">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:textSize">24sp</item>
+
+        <item name="android:textStyle">bold</item>
+
+        <item name="android:textColor">
+            @color/wearly_dark
+        </item>
+
+        <item name="android:layout_marginBottom">12dp</item>
+
+    </style>
+
+    <!-- Обычный текст -->
+
+    <style name="WearlyText">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:textSize">16sp</item>
+
+        <item name="android:textColor">
+            @color/wearly_text
+        </item>
+
+        <item name="android:layout_marginBottom">8dp</item>
+
+    </style>
+
+    <!-- Поле ввода -->
+
+    <style name="WearlyInput">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:minHeight">48dp</item>
+
+        <item name="android:maxLines">1</item>
+
+        <item name="android:textColor">
+            @color/wearly_text
+        </item>
+
+        <item name="android:textColorHint">
+            @color/wearly_secondary_text
+        </item>
+
+        <item name="android:layout_marginBottom">8dp</item>
+
+    </style>
+
+    <!-- Основная кнопка -->
+
+    <style name="WearlyButton">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:minHeight">48dp</item>
+
+        <item name="android:backgroundTint">
+            @color/wearly_primary
+        </item>
+
+        <item name="android:textColor">
+            @color/wearly_white
+        </item>
+
+        <item name="android:textAllCaps">false</item>
+
+        <item name="android:layout_marginBottom">4dp</item>
+
+    </style>
+
+    <!-- Кнопки нижней навигации -->
+
+    <style name="WearlyNav">
+
+        <item name="android:layout_width">0dp</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:layout_weight">1</item>
+
+        <item name="android:minWidth">0dp</item>
+
+        <item name="android:minHeight">52dp</item>
+
+        <item name="android:padding">2dp</item>
+
+        <item name="android:textSize">10sp</item>
+
+        <item name="android:textAllCaps">false</item>
+
+        <item name="android:textColor">
+            @color/wearly_dark
+        </item>
+
+        <item name="android:backgroundTint">
+            @color/wearly_card
+        </item>
+
+    </style>
+
+    <!-- Выпадающий список -->
+
+    <style name="WearlySpinner">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:minHeight">44dp</item>
+
+    </style>
+
+    <!-- Список карточек -->
+
+    <style name="WearlyRecycler">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">0dp</item>
+
+        <item name="android:layout_weight">1</item>
+
+        <item name="android:clipToPadding">false</item>
+
+    </style>
+
+</resources>

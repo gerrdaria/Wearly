@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/WearlyScreen">
+
+    <TextView
+        android:id="@+id/tv_title"
+        style="@style/WearlyTitle"
+        android:text="Создание образа" />
+
+    <Button
+        android:id="@+id/btn_back"
+        style="@style/WearlyButton"
+        android:text="Назад" />
+
+    <EditText
+        android:id="@+id/et_outfit_name"
+        style="@style/WearlyInput"
+        android:hint="Название образа"
+        android:inputType="textCapSentences"
+        android:maxLength="80" />
+
+    <Button
+        android:id="@+id/btn_select_clothes"
+        style="@style/WearlyButton"
+        android:text="Выбрать одежду" />
+
+    <TextView
+        android:id="@+id/tv_selected_count"
+        style="@style/WearlyText"
+        android:text="Выбрано вещей: 0" />
+
+    <TextView
+        android:id="@+id/tv_empty"
+        style="@style/WearlyText"
+        android:gravity="center"
+        android:visibility="gone" />
+
+    <!-- Предпросмотр выбранного образа -->
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_cards"
+        style="@style/WearlyRecycler" />
+
+    <Button
+        android:id="@+id/btn_save_outfit"
+        style="@style/WearlyButton"
+        android:text="Сохранить образ" />
+
+    <Button
+        android:id="@+id/btn_outfit_favorite"
+        style="@style/WearlyButton"
+        android:text="Добавить в избранное" />
+
+    <Button
+        android:id="@+id/btn_delete_outfit"
+        style="@style/WearlyButton"
+        android:text="Удалить образ" />
+
+</LinearLayout>

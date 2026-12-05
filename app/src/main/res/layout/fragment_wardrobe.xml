@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/WearlyScreen">
+
+    <TextView
+        android:id="@+id/tv_title"
+        style="@style/WearlyTitle"
+        android:text="Мой гардероб" />
+
+    <Button
+        android:id="@+id/btn_catalog"
+        style="@style/WearlyButton"
+        android:text="+ Добавить одежду" />
+
+    <include layout="@layout/layout_clothing_filters" />
+
+    <TextView
+        android:id="@+id/tv_empty"
+        style="@style/WearlyText"
+        android:gravity="center"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_cards"
+        style="@style/WearlyRecycler" />
+
+</LinearLayout>

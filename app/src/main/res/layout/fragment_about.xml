@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout style="@style/WearlyForm">
+
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/WearlyButton"
+            android:text="Назад" />
+
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_gravity="center"
+            android:layout_margin="16dp"
+            android:src="@drawable/ic_wearly"
+            android:contentDescription="Логотип Wearly" />
+
+        <TextView
+            style="@style/WearlyTitle"
+            android:gravity="center"
+            android:text="@string/app_name"
+            android:textSize="32sp" />
+
+        <TextView
+            style="@style/WearlyText"
+            android:gravity="center"
+            android:text="Версия 1.0" />
+
+        <TextView
+            style="@style/WearlyText"
+            android:text="@string/wearly_about" />
+
+        <TextView
+            style="@style/WearlyTitle"
+            android:text="Разработчики"
+            android:textSize="20sp" />
+
+        <TextView
+            style="@style/WearlyText"
+            android:text="@string/wearly_authors" />
+
+        <TextView
+            style="@style/WearlyText"
+            android:text="Satbayev University\nКурсовая работа по разработке мобильных приложений" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/WearlyScreen">
+
+    <TextView
+        style="@style/WearlyTitle"
+        android:text="Календарь образов" />
+
+    <Button
+        android:id="@+id/btn_date"
+        style="@style/WearlyButton"
+        android:text="Выбрать дату" />
+
+    <TextView
+        android:id="@+id/tv_plan"
+        style="@style/WearlyText"
+        android:background="@drawable/bg_wearly_card"
+        android:padding="12dp"
+        android:text="На эту дату нет образа" />
+
+    <Button
+        android:id="@+id/btn_assign_plan"
+        style="@style/WearlyButton"
+        android:text="Назначить образ" />
+
+    <Button
+        android:id="@+id/btn_clear_plan"
+        style="@style/WearlyButton"
+        android:text="Удалить запись" />
+
+    <TextView
+        style="@style/WearlyText"
+        android:textStyle="bold"
+        android:text="Запланированные образы" />
+
+    <TextView
+        android:id="@+id/tv_empty"
+        style="@style/WearlyText"
+        android:gravity="center"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_cards"
+        style="@style/WearlyRecycler" />
+
+</LinearLayout>

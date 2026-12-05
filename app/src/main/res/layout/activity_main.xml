@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/wearly_background">
+
+    <!-- Контейнер для всех фрагментов -->
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/main_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Нижняя панель навигации -->
+
+    <LinearLayout
+        android:id="@+id/nav_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/wearly_card"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/nav_home"
+            style="@style/WearlyNav"
+            android:text="Главная" />
+
+        <Button
+            android:id="@+id/nav_wardrobe"
+            style="@style/WearlyNav"
+            android:text="Гардероб" />
+
+        <Button
+            android:id="@+id/nav_favorites"
+            style="@style/WearlyNav"
+            android:text="Избранное" />
+
+        <Button
+            android:id="@+id/nav_profile"
+            style="@style/WearlyNav"
+            android:text="Профиль" />
+
+    </LinearLayout>
+
+</LinearLayout>

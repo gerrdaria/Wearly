@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="wearly_primary">#7953B5</color>
+
+    <color name="wearly_dark">#4D327C</color>
+
+    <color name="wearly_background">#F8F3FF</color>
+
+    <color name="wearly_card">#EEE4FA</color>
+
+    <color name="wearly_text">#30233F</color>
+
+    <color name="wearly_secondary_text">#756682</color>
+
+    <color name="wearly_white">#FFFFFF</color>
+
+</resources>

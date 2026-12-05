@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout style="@style/WearlyForm">
+
+        <TextView
+            style="@style/WearlyTitle"
+            android:text="Личный профиль" />
+
+        <TextView
+            android:id="@+id/tv_profile_name"
+            style="@style/WearlyTitle"
+            android:text="Имя пользователя" />
+
+        <TextView
+            android:id="@+id/tv_profile_email"
+            style="@style/WearlyText"
+            android:text="Электронная почта" />
+
+        <Button
+            android:id="@+id/btn_edit_name"
+            style="@style/WearlyButton"
+            android:text="Изменить имя" />
+
+        <TextView
+            style="@style/WearlyTitle"
+            android:text="Моя статистика"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/tv_statistics"
+            style="@style/WearlyText"
+            android:background="@drawable/bg_wearly_card"
+            android:padding="12dp"
+            android:text="Статистика гардероба" />
+
+        <Button
+            android:id="@+id/btn_favorites"
+            style="@style/WearlyButton"
+            android:text="Избранное" />
+
+        <Button
+            android:id="@+id/btn_about"
+            style="@style/WearlyButton"
+            android:text="О приложении" />
+
+        <Button
+            android:id="@+id/btn_logout"
+            style="@style/WearlyButton"
+            android:text="Выйти из аккаунта" />
+
+    </LinearLayout>
+
+</ScrollView>

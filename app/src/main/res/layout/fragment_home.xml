@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/WearlyScreen">
+
+    <TextView
+        android:id="@+id/tv_greeting"
+        style="@style/WearlyTitle"
+        android:text="Привет!" />
+
+    <TextView
+        android:id="@+id/tv_home_stats"
+        style="@style/WearlyText"
+        android:background="@drawable/bg_wearly_card"
+        android:padding="12dp"
+        android:text="Вещей: 0" />
+
+    <TextView
+        android:id="@+id/tv_today"
+        style="@style/WearlyText"
+        android:background="@drawable/bg_wearly_card"
+        android:padding="12dp"
+        android:text="Образ на сегодня" />
+
+    <Button
+        android:id="@+id/btn_today_calendar"
+        style="@style/WearlyButton"
+        android:text="Открыть календарь" />
+
+    <Button
+        android:id="@+id/btn_catalog"
+        style="@style/WearlyButton"
+        android:text="Перейти в каталог" />
+
+    <!-- Новая кнопка -->
+
+    <Button
+        android:id="@+id/btn_my_outfits"
+        style="@style/WearlyButton"
+        android:text="Мои образы" />
+
+    <Button
+        android:id="@+id/btn_create_outfit"
+        style="@style/WearlyButton"
+        android:text="Создать образ" />
+
+    <TextView
+        style="@style/WearlyText"
+        android:textStyle="bold"
+        android:text="Недавно добавленные вещи" />
+
+    <TextView
+        android:id="@+id/tv_empty"
+        style="@style/WearlyText"
+        android:gravity="center"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_cards"
+        style="@style/WearlyRecycler" />
+
+</LinearLayout>

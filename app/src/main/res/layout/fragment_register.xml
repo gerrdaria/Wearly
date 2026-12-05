@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        style="@style/WearlyForm"
+        android:gravity="center_vertical">
+
+        <TextView
+            style="@style/WearlyTitle"
+            android:gravity="center"
+            android:text="Регистрация" />
+
+        <EditText
+            android:id="@+id/et_name"
+            style="@style/WearlyInput"
+            android:hint="Ваше имя"
+            android:inputType="textPersonName"
+            android:maxLength="60" />
+
+        <EditText
+            android:id="@+id/et_email"
+            style="@style/WearlyInput"
+            android:hint="Электронная почта"
+            android:inputType="textEmailAddress" />
+
+        <EditText
+            android:id="@+id/et_password"
+            style="@style/WearlyInput"
+            android:hint="Пароль — от 8 символов"
+            android:inputType="textPassword"
+            android:saveEnabled="false"
+            android:maxLength="128" />
+
+        <EditText
+            android:id="@+id/et_confirm_password"
+            style="@style/WearlyInput"
+            android:hint="Повторите пароль"
+            android:inputType="textPassword"
+            android:saveEnabled="false"
+            android:maxLength="128" />
+
+        <Button
+            android:id="@+id/btn_create_account"
+            style="@style/WearlyButton"
+            android:text="Зарегистрироваться" />
+
+        <Button
+            android:id="@+id/btn_back_login"
+            style="@style/WearlyButton"
+            android:text="Вернуться ко входу" />
+
+    </LinearLayout>
+
+</ScrollView>

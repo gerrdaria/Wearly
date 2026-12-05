@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/WearlyScreen">
+
+    <TextView
+        style="@style/WearlyTitle"
+        android:text="Мои образы" />
+
+    <Button
+        android:id="@+id/btn_create_outfit"
+        style="@style/WearlyButton"
+        android:text="+ Создать образ" />
+
+    <Button
+        android:id="@+id/btn_open_favorites"
+        style="@style/WearlyButton"
+        android:text="Избранное" />
+
+    <TextView
+        android:id="@+id/tv_empty"
+        style="@style/WearlyText"
+        android:gravity="center"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_cards"
+        style="@style/WearlyRecycler" />
+
+</LinearLayout>

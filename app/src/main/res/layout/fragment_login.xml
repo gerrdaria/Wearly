@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        style="@style/WearlyForm"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="24dp"
+            android:src="@drawable/ic_wearly"
+            android:contentDescription="Логотип Wearly" />
+
+        <TextView
+            style="@style/WearlyTitle"
+            android:gravity="center"
+            android:text="Wearly"
+            android:textSize="36sp" />
+
+        <TextView
+            style="@style/WearlyText"
+            android:gravity="center"
+            android:text="Твой гардероб — твой стиль" />
+
+        <EditText
+            android:id="@+id/et_email"
+            style="@style/WearlyInput"
+            android:hint="Электронная почта"
+            android:inputType="textEmailAddress" />
+
+        <EditText
+            android:id="@+id/et_password"
+            style="@style/WearlyInput"
+            android:hint="Пароль"
+            android:inputType="textPassword"
+            android:saveEnabled="false" />
+
+        <Button
+            android:id="@+id/btn_login"
+            style="@style/WearlyButton"
+            android:text="Войти" />
+
+        <Button
+            android:id="@+id/btn_register"
+            style="@style/WearlyButton"
+            android:text="Создать аккаунт" />
+
+    </LinearLayout>
+
+</ScrollView>

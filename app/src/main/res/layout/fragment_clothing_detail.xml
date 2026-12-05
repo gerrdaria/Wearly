@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout style="@style/WearlyForm">
+
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/WearlyButton"
+            android:text="Назад" />
+
+        <ImageView
+            android:id="@+id/iv_clothing"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="Предмет одежды" />
+
+        <TextView
+            android:id="@+id/tv_clothing_name"
+            style="@style/WearlyTitle"
+            android:text="Название вещи" />
+
+        <TextView
+            android:id="@+id/tv_details"
+            style="@style/WearlyText"
+            android:text="Характеристики" />
+
+        <Button
+            android:id="@+id/btn_wardrobe"
+            style="@style/WearlyButton"
+            android:text="Добавить в гардероб" />
+
+        <Button
+            android:id="@+id/btn_favorite"
+            style="@style/WearlyButton"
+            android:text="Добавить в избранное" />
+
+    </LinearLayout>
+
+</ScrollView>
