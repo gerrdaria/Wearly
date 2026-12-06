@@ -9,8 +9,25 @@ object ClothingArt {
 
     fun show(imageView: ImageView, clothing: Clothing) {
 
-        // Проверяем, добавила ли дизайнер изображение
-        // clothing_1, clothing_2 и так далее
+        val photo = clothing.photoBytes
+
+        if (photo != null) {
+
+            val bitmap = BitmapFactory.decodeByteArray(
+                photo,
+                0,
+                photo.size
+            )
+
+            if (bitmap != null) {
+
+                imageView.setImageBitmap(bitmap)
+                imageView.contentDescription = clothing.name
+
+                return
+            }
+        }
+
         val resourceId = imageView.resources.getIdentifier(
             "clothing_${clothing.id}",
             "drawable",
@@ -23,8 +40,6 @@ object ClothingArt {
 
         } else {
 
-            // Если изображения пока нет,
-            // рисуем временную иллюстрацию
             imageView.setImageDrawable(
                 ClothingDrawable(clothing)
             )

@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
 import com.studiowardrobe.closet.R
+import com.studiowardrobe.closet.data.CloudWardrobe
 
 abstract class ClothingListFragment(
     layoutId: Int,
@@ -21,7 +22,10 @@ abstract class ClothingListFragment(
         savedInstanceState: Bundle?
     ) {
 
-        super.onViewCreated(view, savedInstanceState)
+        super.onViewCreated(
+            view,
+            savedInstanceState
+        )
 
         val allClothes =
             if (wardrobeOnly) {
@@ -37,7 +41,8 @@ abstract class ClothingListFragment(
                 "Каталог одежды"
             }
 
-        val search = v<EditText>(R.id.et_search)
+        val search =
+            v<EditText>(R.id.et_search)
 
         val category =
             v<Spinner>(R.id.sp_category)
@@ -48,51 +53,59 @@ abstract class ClothingListFragment(
         val season =
             v<Spinner>(R.id.sp_season)
 
-        val catalog = db.getCatalog()
+        val filterSource =
+            db.getCatalog() + allClothes
 
         setupSpinner(
             category,
             listOf("Все") +
-                    catalog.map { it.category }
-                        .distinct().sorted()
+                    filterSource.map { it.category }
+                        .distinct()
+                        .sorted()
         )
 
         setupSpinner(
             color,
             listOf("Все") +
-                    catalog.map { it.color }
-                        .distinct().sorted()
+                    filterSource.map { it.color }
+                        .distinct()
+                        .sorted()
         )
 
         setupSpinner(
             season,
             listOf("Все") +
-                    catalog.map { it.season }
-                        .distinct().sorted()
+                    filterSource.map { it.season }
+                        .distinct()
+                        .sorted()
         )
 
         val adapter = initCards()
 
-        // Поиск и фильтрация одежды
         fun render() {
 
-            val query = search.text.toString().trim()
+            val query =
+                search.text.toString().trim()
 
             val selectedCategory =
-                category.selectedItem?.toString() ?: "Все"
+                category.selectedItem
+                    ?.toString() ?: "Все"
 
             val selectedColor =
-                color.selectedItem?.toString() ?: "Все"
+                color.selectedItem
+                    ?.toString() ?: "Все"
 
             val selectedSeason =
-                season.selectedItem?.toString() ?: "Все"
+                season.selectedItem
+                    ?.toString() ?: "Все"
 
             val filtered = allClothes.filter { item ->
 
-                val matchesSearch = item.name.contains(
-                    query,
-                    ignoreCase = true
-                )
+                val matchesSearch =
+                    item.name.contains(
+                        query,
+                        ignoreCase = true
+                    )
 
                 val matchesCategory =
                     selectedCategory == "Все" ||
@@ -127,7 +140,10 @@ abstract class ClothingListFragment(
             display(
                 adapter,
                 cards,
-                if (wardrobeOnly && allClothes.isEmpty()) {
+                if (
+                    wardrobeOnly &&
+                    allClothes.isEmpty()
+                ) {
                     "Ваш гардероб пока пуст"
                 } else {
                     "Ничего не найдено"
@@ -135,7 +151,6 @@ abstract class ClothingListFragment(
             )
         }
 
-        // Реакция на изменение поискового запроса
         search.addTextChangedListener(
 
             object : TextWatcher {
@@ -162,7 +177,6 @@ abstract class ClothingListFragment(
             }
         )
 
-        // Реакция на изменение фильтров
         val listener =
             object : AdapterView.OnItemSelectedListener {
 
@@ -188,6 +202,23 @@ abstract class ClothingListFragment(
 
             click(R.id.btn_catalog) {
                 open(CatalogFragment())
+            }
+
+            click(R.id.btn_custom_clothing) {
+
+                if (
+                    db.getCustomCount(userId) >=
+                    CloudWardrobe.MAX_CUSTOM_ITEMS
+                ) {
+
+                    message(
+                        "Достигнут лимит собственных вещей"
+                    )
+
+                } else {
+
+                    open(CustomClothingFragment())
+                }
             }
 
         } else {

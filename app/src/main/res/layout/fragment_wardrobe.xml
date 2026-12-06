@@ -56,11 +56,18 @@
             android:id="@+id/btn_catalog"
             style="@style/WearlyNewPrimary"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginBottom="16dp"
-            android:text="+ Добавить вещи из каталога"
+            android:layout_height="48dp"
+            android:text="+ Добавить из каталога"
             app:icon="@drawable/wearly_ic_wardrobe"
             app:iconGravity="textStart" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_custom_clothing"
+            style="@style/WearlyNewSecondary"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"
+            android:text="+ Добавить свою одежду" />
 
         <include
             layout="@layout/layout_clothing_filters" />

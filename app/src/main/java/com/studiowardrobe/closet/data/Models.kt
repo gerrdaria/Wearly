@@ -1,23 +1,22 @@
 package com.studiowardrobe.closet.data
 
-// Зарегистрированный пользователь
 data class User(
     val id: Long,
     val name: String,
     val email: String
 )
 
-// Один предмет одежды
 data class Clothing(
     val id: Long,
     val name: String,
     val category: String,
     val color: String,
     val season: String,
-    val colorHex: String
+    val colorHex: String,
+    val photoBytes: ByteArray? = null,
+    val isCustom: Boolean = false
 )
 
-// Сохранённый образ
 data class Outfit(
     val id: Long,
     val name: String,
@@ -25,7 +24,6 @@ data class Outfit(
     val clothes: List<Clothing>
 )
 
-// Образ, назначенный на определённую дату
 data class OutfitPlan(
     val date: String,
     val outfitId: Long,

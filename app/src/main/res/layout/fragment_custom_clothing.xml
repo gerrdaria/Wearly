@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/wearly_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_back"
+            style="@style/WearlyNewBack"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="← Назад" />
+
+        <TextView
+            style="@style/WearlyNewEyebrow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MY PERSONAL COLLECTION" />
+
+        <TextView
+            style="@style/WearlyNewTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Новая вещь" />
+
+        <TextView
+            android:id="@+id/tv_custom_limit"
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:text="Собственные вещи: 0 из 20" />
+
+        <ImageView
+            android:id="@+id/iv_custom_photo"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:background="@drawable/wearly_new_photo"
+            android:scaleType="fitCenter"
+            android:padding="12dp"
+            android:contentDescription="Фотография собственной вещи" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_pick_photo"
+            style="@style/WearlyNewSecondary"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:text="Выбрать фотографию" />
+
+        <TextView
+            android:id="@+id/tv_photo_status"
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Фотография будет автоматически сжата" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/wearly_new_panel"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/WearlyNewHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="О вещи" />
+
+            <TextView
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Название" />
+
+            <EditText
+                android:id="@+id/et_custom_name"
+                style="@style/WearlyNewInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Например, любимый свитер"
+                android:inputType="textCapSentences"
+                android:maxLength="60"
+                android:singleLine="true" />
+
+            <TextView
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Категория" />
+
+            <Spinner
+                android:id="@+id/sp_custom_category"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/wearly_new_field"
+                android:paddingHorizontal="10dp" />
+
+            <TextView
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Цвет" />
+
+            <Spinner
+                android:id="@+id/sp_custom_color"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/wearly_new_field"
+                android:paddingHorizontal="10dp" />
+
+            <TextView
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Сезон (необязательно)" />
+
+            <Spinner
+                android:id="@+id/sp_custom_season"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/wearly_new_field"
+                android:paddingHorizontal="10dp" />
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save_custom"
+            style="@style/WearlyNewPrimary"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:text="Сохранить в гардероб" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="8dp"
+            android:text="Твои вещи доступны только в твоём аккаунте" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

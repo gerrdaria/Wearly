@@ -22,6 +22,7 @@
             android:text="← Назад" />
 
         <TextView
+            android:id="@+id/tv_clothing_source"
             style="@style/WearlyNewEyebrow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -80,7 +81,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:lineSpacingExtra="10dp"
-                android:text="Категория: Верх&#10;Цвет: Белый&#10;Сезон: Лето"
                 android:textColor="@color/wearly_mocha_muted" />
 
         </LinearLayout>
@@ -107,13 +107,25 @@
             app:icon="@drawable/wearly_ic_heart"
             app:iconGravity="textStart" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_buy"
+            style="@style/WearlyNewSecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
+            android:layout_marginTop="4dp"
+            android:text="Найти похожую вещь ↗"
+            android:visibility="gone" />
+
         <TextView
+            android:id="@+id/tv_buy_note"
             style="@style/WearlyNewMuted"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
             android:gravity="center"
-            android:text="Собирай гардероб и создавай уникальные сочетания" />
+            android:padding="8dp"
+            android:text="Откроется внешний сайт"
+            android:visibility="gone" />
 
     </LinearLayout>
 
