@@ -18,7 +18,7 @@ import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 
-class CloudAccount(private val db: WardrobeDb) {
+class CloudAccount(private val db: CloudWardrobe) {
 
     private val auth = FirebaseAuth.getInstance()
     private val firestore = FirebaseFirestore.getInstance()
@@ -91,7 +91,8 @@ class CloudAccount(private val db: WardrobeDb) {
 
     private fun saveProfile(
         user: FirebaseUser,
-        preferredName: String? = null
+        preferredName: String? = null,
+        source: Source = Source.SERVER
     ): Long {
 
         val email = requireNotNull(user.email)
@@ -101,8 +102,15 @@ class CloudAccount(private val db: WardrobeDb) {
             .document(user.uid)
 
         val snapshot = await(
-            reference.get(Source.SERVER)
+            reference.get(source)
         )
+
+        if (
+            snapshot.metadata.isFromCache &&
+            !snapshot.exists()
+        ) {
+            error("Не удалось загрузить профиль")
+        }
 
         val savedName = snapshot.getString("name")
             ?.takeIf { it.isNotBlank() }
@@ -132,7 +140,15 @@ class CloudAccount(private val db: WardrobeDb) {
             email = email
         )
     }
+    fun restore(): Long {
 
+        val user = requireNotNull(auth.currentUser)
+
+        return saveProfile(
+            user,
+            source = Source.DEFAULT
+        )
+    }
     fun changeName(
         userId: Long,
         name: String

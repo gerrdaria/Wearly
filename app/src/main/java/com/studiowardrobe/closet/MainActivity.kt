@@ -1,8 +1,14 @@
 package com.studiowardrobe.closet
 
 import android.os.Bundle
+import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.ProgressBar
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -10,14 +16,15 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.google.firebase.auth.FirebaseAuth
+import com.studiowardrobe.closet.data.CloudAccount
+import com.studiowardrobe.closet.data.CloudWardrobe
 import com.studiowardrobe.closet.data.Session
-import com.studiowardrobe.closet.data.WardrobeDb
 import com.studiowardrobe.closet.ui.*
 
 class MainActivity : AppCompatActivity() {
 
     val db by lazy {
-        WardrobeDb.getInstance(applicationContext)
+        CloudWardrobe.getInstance(applicationContext)
     }
 
     val session by lazy {
@@ -28,9 +35,28 @@ class MainActivity : AppCompatActivity() {
         FirebaseAuth.getInstance()
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(
+        savedInstanceState: Bundle?
+    ) {
 
-        super.onCreate(savedInstanceState)
+        val uid = auth.currentUser?.uid
+
+        val readyId = db.readyUserId(uid)
+
+        val canRestore =
+            readyId != null ||
+                    (
+                            uid == null &&
+                                    session.userId == -1L
+                            )
+
+        super.onCreate(
+            if (canRestore) {
+                savedInstanceState
+            } else {
+                null
+            }
+        )
 
         WindowCompat.setDecorFitsSystemWindows(
             window,
@@ -64,42 +90,84 @@ class MainActivity : AppCompatActivity() {
 
         setupNavigation()
 
-        val localUid =
-            if (session.userId != -1L) {
-                db.getFirebaseUid(session.userId)
-            } else {
-                null
+        when {
+
+            uid == null -> {
+
+                db.clear()
+                session.logout()
+
+                if (
+                    savedInstanceState == null ||
+                    !canRestore
+                ) {
+
+                    showRoot(LoginFragment())
+
+                } else {
+
+                    updateNavigation()
+                }
             }
 
-        val invalidSession =
-            session.userId != -1L &&
-                    (
-                            localUid == null ||
-                                    localUid != auth.currentUser?.uid
-                            )
+            readyId != null -> {
 
-        if (invalidSession) {
+                session.login(readyId)
 
-            session.logout()
-            auth.signOut()
-        }
+                if (savedInstanceState == null) {
 
-        updateNavigation()
+                    showRoot(HomeFragment())
 
-        if (
-            savedInstanceState == null ||
-            invalidSession
-        ) {
+                } else {
 
-            if (session.userId == -1L) {
+                    updateNavigation()
+                }
+            }
 
-                showRoot(LoginFragment())
+            else -> {
 
-            } else {
+                session.logout()
 
-                showRoot(HomeFragment())
+                showRoot(CloudLoadingFragment())
+
+                restoreAccount()
             }
         }
+    }
+
+    private fun restoreAccount() {
+
+        Thread {
+
+            val result = runCatching {
+
+                CloudAccount(db).restore()
+            }
+
+            runOnUiThread {
+
+                if (isDestroyed || isFinishing) {
+                    return@runOnUiThread
+                }
+
+                result.onSuccess { id ->
+
+                    signIn(id)
+                }
+
+                result.onFailure { error ->
+
+                    signOut()
+
+                    Toast.makeText(
+                        this,
+                        CloudAccount.errorMessage(error),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+
+        }.start()
     }
 
     private fun setupNavigation() {
@@ -134,7 +202,10 @@ class MainActivity : AppCompatActivity() {
 
         supportFragmentManager.beginTransaction()
             .setReorderingAllowed(true)
-            .replace(R.id.main_container, fragment)
+            .replace(
+                R.id.main_container,
+                fragment
+            )
             .commit()
 
         updateNavigation()
@@ -144,7 +215,10 @@ class MainActivity : AppCompatActivity() {
 
         supportFragmentManager.beginTransaction()
             .setReorderingAllowed(true)
-            .replace(R.id.main_container, fragment)
+            .replace(
+                R.id.main_container,
+                fragment
+            )
             .addToBackStack(null)
             .commit()
     }
@@ -171,6 +245,8 @@ class MainActivity : AppCompatActivity() {
 
         auth.signOut()
 
+        db.clear()
+
         session.logout()
 
         showRoot(LoginFragment())
@@ -178,11 +254,41 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateNavigation() {
 
-        findViewById<View>(R.id.nav_bar).visibility =
+        findViewById<View>(
+            R.id.nav_bar
+        ).visibility =
+
             if (session.userId == -1L) {
+
                 View.GONE
+
             } else {
+
                 View.VISIBLE
             }
+    }
+}
+
+class CloudLoadingFragment : Fragment() {
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+
+        return FrameLayout(
+            requireContext()
+        ).apply {
+
+            addView(
+                ProgressBar(requireContext()),
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.CENTER
+                )
+            )
+        }
     }
 }
