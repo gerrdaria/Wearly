@@ -5,7 +5,7 @@
     android:id="@+id/main_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F3EE"
+    android:background="@color/wearly_background"
     android:orientation="vertical">
 
     <androidx.fragment.app.FragmentContainerView
@@ -18,84 +18,58 @@
         android:id="@+id/nav_divider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#DFD3C3"
+        android:background="@color/wearly_border_warm"
         android:visibility="gone" />
 
     <LinearLayout
         android:id="@+id/nav_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFFDF9"
-        android:elevation="8dp"
         android:orientation="horizontal"
-        android:paddingHorizontal="6dp"
+        android:background="@color/wearly_card"
+        android:elevation="6dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
         android:paddingTop="6dp"
-        android:paddingBottom="10dp"
+        android:paddingBottom="6dp"
         android:visibility="gone">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/nav_home"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/WearlyNewNav"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="64dp"
             android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:paddingHorizontal="2dp"
             android:text="Главная"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            android:textSize="11sp"
-            app:cornerRadius="12dp"
-            app:rippleColor="#EAE0D2" />
+            app:icon="@drawable/wearly_ic_home" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/nav_wardrobe"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/WearlyNewNav"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="64dp"
             android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:paddingHorizontal="2dp"
             android:text="Гардероб"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            android:textSize="11sp"
-            app:cornerRadius="12dp"
-            app:rippleColor="#EAE0D2" />
+            app:icon="@drawable/wearly_ic_wardrobe" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/nav_favorites"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/WearlyNewNav"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="64dp"
             android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:paddingHorizontal="2dp"
             android:text="Избранное"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            android:textSize="11sp"
-            app:cornerRadius="12dp"
-            app:rippleColor="#EAE0D2" />
+            app:icon="@drawable/wearly_ic_heart" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/nav_profile"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/WearlyNewNav"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="64dp"
             android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:paddingHorizontal="2dp"
             android:text="Профиль"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            android:textSize="11sp"
-            app:cornerRadius="12dp"
-            app:rippleColor="#EAE0D2" />
+            app:icon="@drawable/wearly_ic_profile" />
+
     </LinearLayout>
 
 </LinearLayout>

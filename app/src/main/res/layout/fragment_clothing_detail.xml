@@ -1,106 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F3EE"
-    android:fillViewport="true">
+    android:background="@color/wearly_background"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_back"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/WearlyNewBack"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:text="Назад"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            app:backgroundTint="#EAE0D2"
-            app:cornerRadius="12dp" />
+            android:layout_height="44dp"
+            android:text="← Назад" />
+
+        <TextView
+            style="@style/WearlyNewEyebrow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="WEARLY COLLECTION" />
+
+        <TextView
+            android:id="@+id/tv_clothing_name"
+            style="@style/WearlyNewTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Название вещи" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="280dp"
-            android:layout_marginTop="12dp"
-            app:cardBackgroundColor="#EDE4D8"
-            app:cardCornerRadius="20dp"
+            android:layout_marginBottom="18dp"
+            app:cardBackgroundColor="@color/wearly_sand_soft"
+            app:cardCornerRadius="22dp"
             app:cardElevation="0dp"
-            app:strokeColor="#DFD3C3"
+            app:strokeColor="@color/wearly_border_warm"
             app:strokeWidth="1dp">
 
             <ImageView
                 android:id="@+id/iv_clothing"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:contentDescription="Фото вещи"
-                android:scaleType="centerCrop" />
+                android:scaleType="fitCenter"
+                android:padding="12dp"
+                android:contentDescription="Фотография вещи" />
+
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.card.MaterialCardView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            app:cardBackgroundColor="#FFFDF9"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="0dp"
-            app:strokeColor="#DFD3C3"
-            app:strokeWidth="1dp">
+            android:orientation="vertical"
+            android:background="@drawable/wearly_new_panel"
+            android:padding="18dp">
 
-            <LinearLayout
+            <TextView
+                style="@style/WearlyNewHeading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+                android:text="О вещи" />
 
-                <TextView
-                    android:id="@+id/tv_clothing_name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Название вещи"
-                    android:textColor="#2C1E18"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginBottom="14dp"
+                android:background="@color/wearly_border_warm" />
 
-                <TextView
-                    android:id="@+id/tv_details"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Категория • Цвет • Сезон"
-                    android:textColor="#7A685C"
-                    android:textSize="14sp" />
+            <TextView
+                android:id="@+id/tv_details"
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="10dp"
+                android:text="Категория: Верх&#10;Цвет: Белый&#10;Сезон: Лето"
+                android:textColor="@color/wearly_mocha_muted" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_wardrobe"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="18dp"
-                    android:text="В гардеробе"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFDF9"
-                    app:backgroundTint="#5C4033"
-                    app:cornerRadius="14dp"
-                    app:elevation="0dp" />
+        </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_favorite"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="10dp"
-                    android:text="В избранное"
-                    android:textAllCaps="false"
-                    android:textColor="#4A3529"
-                    app:backgroundTint="#EAE0D2"
-                    app:cornerRadius="14dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_wardrobe"
+            style="@style/WearlyNewPrimary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:layout_marginTop="18dp"
+            android:text="Добавить в гардероб"
+            app:icon="@drawable/wearly_ic_wardrobe"
+            app:iconGravity="textStart" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_favorite"
+            style="@style/WearlyNewSecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:layout_marginTop="4dp"
+            android:text="Добавить в избранное"
+            app:icon="@drawable/wearly_ic_heart"
+            app:iconGravity="textStart" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Собирай гардероб и создавай уникальные сочетания" />
 
     </LinearLayout>
-</ScrollView>
+
+</androidx.core.widget.NestedScrollView>

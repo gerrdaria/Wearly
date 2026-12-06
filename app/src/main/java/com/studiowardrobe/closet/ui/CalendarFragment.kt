@@ -71,7 +71,7 @@ class CalendarFragment :
                     images = outfit?.clothes
                         ?.take(4)
                         ?: emptyList(),
-
+                    outfitId = outfit?.id,
                     action = {
 
                         selectedDate =

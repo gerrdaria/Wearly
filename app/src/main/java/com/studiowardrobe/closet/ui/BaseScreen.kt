@@ -24,28 +24,22 @@ abstract class BaseScreen(layoutId: Int) :
     protected val userId
         get() = app.session.userId
 
-    // Получение элемента из XML по его ID
     protected fun <T : View> v(id: Int): T {
-
         return requireNotNull(
             requireView().findViewById<T>(id)
         )
     }
 
-    // Обработка нажатия кнопки
     protected fun click(
         id: Int,
         action: () -> Unit
     ) {
-
         v<View>(id).setOnClickListener {
             action()
         }
     }
 
-    // Короткое сообщение пользователю
     protected fun message(text: String) {
-
         Toast.makeText(
             requireContext(),
             text,
@@ -57,12 +51,43 @@ abstract class BaseScreen(layoutId: Int) :
         app.open(fragment)
     }
 
-    // Подготовка списка карточек
     protected fun initCards(
         columns: Int = 2
     ): CardAdapter {
 
-        val adapter = CardAdapter()
+        val currentUserId = userId
+        val database = db
+
+        val adapter = CardAdapter(
+
+            isFavorite = { clothingId ->
+                database.isFavorite(
+                    currentUserId,
+                    clothingId
+                )
+            },
+
+            toggleFavorite = { clothingId ->
+                database.toggleFavorite(
+                    currentUserId,
+                    clothingId
+                )
+            },
+
+            isOutfitFavorite = { outfitId ->
+                database.getOutfit(
+                    currentUserId,
+                    outfitId
+                )?.isFavorite == true
+            },
+
+            toggleOutfitFavorite = { outfitId ->
+                database.toggleOutfitFavorite(
+                    currentUserId,
+                    outfitId
+                )
+            }
+        )
 
         v<RecyclerView>(R.id.rv_cards).apply {
 
@@ -77,13 +102,11 @@ abstract class BaseScreen(layoutId: Int) :
         return adapter
     }
 
-    // Отображение карточек или сообщения о пустом списке
     protected fun display(
         adapter: CardAdapter,
         cards: List<CardData>,
         emptyMessage: String
     ) {
-
         adapter.submit(cards)
 
         v<TextView>(R.id.tv_empty).apply {
@@ -99,14 +122,11 @@ abstract class BaseScreen(layoutId: Int) :
         }
     }
 
-    // Регистрация и хэширование выполняются
-    // в отдельном потоке, чтобы не зависал интерфейс
     protected fun <T> authJob(
         button: Button,
         task: () -> T,
         callback: (Result<T>) -> Unit
     ) {
-
         val currentView = requireView()
 
         button.isEnabled = false
@@ -117,7 +137,6 @@ abstract class BaseScreen(layoutId: Int) :
 
             Handler(Looper.getMainLooper()).post {
 
-                // Проверяем, что экран ещё существует
                 if (isAdded && view === currentView) {
 
                     button.isEnabled = true

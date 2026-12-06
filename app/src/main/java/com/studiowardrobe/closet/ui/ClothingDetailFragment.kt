@@ -1,11 +1,13 @@
 package com.studiowardrobe.closet.ui
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import com.google.android.material.button.MaterialButton
 import com.studiowardrobe.closet.R
 import com.studiowardrobe.closet.util.ClothingArt
 
@@ -21,7 +23,6 @@ class ClothingDetailFragment :
             return ClothingDetailFragment().apply {
 
                 arguments = Bundle().apply {
-
                     putLong("clothing_id", clothingId)
                 }
             }
@@ -60,36 +61,81 @@ class ClothingDetailFragment :
                     "Сезон: ${clothing.season}"
 
         val wardrobeButton =
-            v<Button>(R.id.btn_wardrobe)
+            v<MaterialButton>(R.id.btn_wardrobe)
 
         val favoriteButton =
-            v<Button>(R.id.btn_favorite)
+            v<MaterialButton>(R.id.btn_favorite)
+
+        fun color(id: Int): Int {
+            return ContextCompat.getColor(
+                requireContext(),
+                id
+            )
+        }
 
         fun refreshButtons() {
 
+            val inWardrobe = db.isInWardrobe(
+                userId,
+                clothingId
+            )
+
             wardrobeButton.text =
-                if (
-                    db.isInWardrobe(
-                        userId,
-                        clothingId
-                    )
-                ) {
+                if (inWardrobe) {
                     "Удалить из гардероба"
                 } else {
                     "Добавить в гардероб"
                 }
 
-            favoriteButton.text =
-                if (
-                    db.isFavorite(
-                        userId,
-                        clothingId
-                    )
-                ) {
-                    "♥ Убрать из избранного"
+            val wardrobeBackground =
+                if (inWardrobe) {
+                    color(R.color.wearly_danger_bg)
                 } else {
-                    "♡ Добавить в избранное"
+                    color(R.color.wearly_cocoa_primary)
                 }
+
+            val wardrobeTextColor =
+                if (inWardrobe) {
+                    color(R.color.wearly_danger_text)
+                } else {
+                    color(R.color.wearly_card)
+                }
+
+            wardrobeButton.backgroundTintList =
+                ColorStateList.valueOf(
+                    wardrobeBackground
+                )
+
+            wardrobeButton.setTextColor(
+                wardrobeTextColor
+            )
+
+            wardrobeButton.iconTint =
+                ColorStateList.valueOf(
+                    wardrobeTextColor
+                )
+
+            val favorite = db.isFavorite(
+                userId,
+                clothingId
+            )
+
+            favoriteButton.text =
+                if (favorite) {
+                    "Убрать из избранного"
+                } else {
+                    "Добавить в избранное"
+                }
+
+            favoriteButton.setIconResource(
+                if (favorite) {
+                    R.drawable.wearly_ic_heart_filled
+                } else {
+                    R.drawable.wearly_ic_heart
+                }
+            )
+
+            favoriteButton.iconTint = null
         }
 
         wardrobeButton.setOnClickListener {
@@ -103,8 +149,13 @@ class ClothingDetailFragment :
 
                 AlertDialog.Builder(requireContext())
                     .setTitle("Удаление вещи")
-                    .setMessage("Удалить вещь из гардероба?")
-                    .setNegativeButton("Отмена", null)
+                    .setMessage(
+                        "Удалить вещь из гардероба?"
+                    )
+                    .setNegativeButton(
+                        "Отмена",
+                        null
+                    )
                     .setPositiveButton("Удалить") { _, _ ->
 
                         val removed =
@@ -135,7 +186,9 @@ class ClothingDetailFragment :
                     clothingId
                 )
 
-                message("Вещь добавлена в гардероб")
+                message(
+                    "Вещь добавлена в гардероб"
+                )
 
                 refreshButtons()
             }
@@ -152,7 +205,6 @@ class ClothingDetailFragment :
         }
 
         click(R.id.btn_back) {
-
             parentFragmentManager.popBackStack()
         }
 
