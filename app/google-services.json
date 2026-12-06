@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "550752057175",
+    "project_id": "wearly-cf7b3",
+    "storage_bucket": "wearly-cf7b3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:550752057175:android:b84bc52c49d8c84608b012",
+        "android_client_info": {
+          "package_name": "com.studiowardrobe.closet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDLwSrpl7xN8Xpr421e2qYvd4hwzB19I08"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

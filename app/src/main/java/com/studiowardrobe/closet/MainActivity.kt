@@ -9,19 +9,23 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import com.google.firebase.auth.FirebaseAuth
 import com.studiowardrobe.closet.data.Session
 import com.studiowardrobe.closet.data.WardrobeDb
 import com.studiowardrobe.closet.ui.*
 
 class MainActivity : AppCompatActivity() {
 
-    // Доступ к базе данных и текущей сессии
     val db by lazy {
         WardrobeDb.getInstance(applicationContext)
     }
 
     val session by lazy {
         Session(applicationContext)
+    }
+
+    private val auth by lazy {
+        FirebaseAuth.getInstance()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,7 +39,6 @@ class MainActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_main)
 
-        // Учитываем системные панели и клавиатуру
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main_root)
         ) { view, insets ->
@@ -61,30 +64,44 @@ class MainActivity : AppCompatActivity() {
 
         setupNavigation()
 
-        // Проверяем, существует ли сохранённый аккаунт
-        if (
+        val localUid =
+            if (session.userId != -1L) {
+                db.getFirebaseUid(session.userId)
+            } else {
+                null
+            }
+
+        val invalidSession =
             session.userId != -1L &&
-            db.getUser(session.userId) == null
-        ) {
+                    (
+                            localUid == null ||
+                                    localUid != auth.currentUser?.uid
+                            )
+
+        if (invalidSession) {
+
             session.logout()
+            auth.signOut()
         }
 
         updateNavigation()
 
-        // При повороте экрана фрагмент восстанавливается
-        // автоматически, поэтому повторно его не создаём
-        if (savedInstanceState == null) {
+        if (
+            savedInstanceState == null ||
+            invalidSession
+        ) {
 
             if (session.userId == -1L) {
+
                 showRoot(LoginFragment())
+
             } else {
+
                 showRoot(HomeFragment())
             }
         }
     }
 
-    // Основные кнопки нижней панели
-    // Основные кнопки нижней панели
     private fun setupNavigation() {
 
         findViewById<Button>(R.id.nav_home)
@@ -108,7 +125,6 @@ class MainActivity : AppCompatActivity() {
             }
     }
 
-    // Переход к основному разделу
     fun showRoot(fragment: Fragment) {
 
         supportFragmentManager.popBackStack(
@@ -124,7 +140,6 @@ class MainActivity : AppCompatActivity() {
         updateNavigation()
     }
 
-    // Открытие вложенной страницы с возвратом назад
     fun open(fragment: Fragment) {
 
         supportFragmentManager.beginTransaction()
@@ -134,23 +149,33 @@ class MainActivity : AppCompatActivity() {
             .commit()
     }
 
-    // Успешная авторизация
     fun signIn(userId: Long) {
+
+        val currentUid = auth.currentUser?.uid
+
+        if (
+            currentUid == null ||
+            db.getFirebaseUid(userId) != currentUid
+        ) {
+
+            signOut()
+            return
+        }
 
         session.login(userId)
 
         showRoot(HomeFragment())
     }
 
-    // Выход из аккаунта
     fun signOut() {
+
+        auth.signOut()
 
         session.logout()
 
         showRoot(LoginFragment())
     }
 
-    // Нижняя панель доступна только после входа
     private fun updateNavigation() {
 
         findViewById<View>(R.id.nav_bar).visibility =

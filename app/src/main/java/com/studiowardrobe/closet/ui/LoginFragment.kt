@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import com.studiowardrobe.closet.R
+import com.studiowardrobe.closet.data.CloudAccount
 
 class LoginFragment :
     BaseScreen(R.layout.fragment_login) {
@@ -18,8 +19,9 @@ class LoginFragment :
 
         val email = v<EditText>(R.id.et_email)
         val password = v<EditText>(R.id.et_password)
-
         val loginButton = v<Button>(R.id.btn_login)
+
+        val cloud = CloudAccount(db)
 
         loginButton.setOnClickListener {
 
@@ -42,34 +44,26 @@ class LoginFragment :
                 return@setOnClickListener
             }
 
-            val database = db
-
             authJob(
                 button = loginButton,
                 task = {
-                    database.login(
+                    cloud.login(
                         enteredEmail,
                         enteredPassword
                     )
                 }
             ) { result ->
 
-                result.onSuccess { user ->
+                result.onSuccess { id ->
 
-                    if (user != null) {
-
-                        app.signIn(user.id)
-
-                    } else {
-
-                        message(
-                            "Неверная почта или пароль"
-                        )
-                    }
+                    app.signIn(id)
                 }
 
-                result.onFailure {
-                    message("Не удалось выполнить вход")
+                result.onFailure { error ->
+
+                    message(
+                        CloudAccount.errorMessage(error)
+                    )
                 }
             }
         }

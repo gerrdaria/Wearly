@@ -3,16 +3,14 @@ package com.studiowardrobe.closet.data
 import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
-import android.database.sqlite.SQLiteConstraintException
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import com.studiowardrobe.closet.util.PasswordUtils
-import java.util.Locale
+
 
 class WardrobeDb private constructor(context: Context) :
     SQLiteOpenHelper(
         context.applicationContext,
-        "wearly.db",
+        "wearly_firebase.db",
         null,
         1
     ) {
@@ -44,12 +42,11 @@ class WardrobeDb private constructor(context: Context) :
         db.execSQL(
             """
             CREATE TABLE users (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                email TEXT NOT NULL UNIQUE COLLATE NOCASE,
-                password_hash TEXT NOT NULL,
-                salt TEXT NOT NULL
-            )
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    firebase_uid TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL COLLATE NOCASE
+)
             """.trimIndent()
         )
 
@@ -246,78 +243,53 @@ class WardrobeDb private constructor(context: Context) :
     // ==============================
     // РЕГИСТРАЦИЯ И АВТОРИЗАЦИЯ
     // ==============================
-
-    fun register(
+    @Synchronized
+    fun saveFirebaseUser(
+        uid: String,
         name: String,
-        email: String,
-        password: String
+        email: String
     ): Long {
 
-        val normalizedEmail =
-            email.trim().lowercase(Locale.ROOT)
+        val existingId = read(
+            "SELECT id FROM users WHERE firebase_uid = ?",
+            arrayOf(uid)
+        ) { cursor ->
+            cursor.long("id")
+        }.firstOrNull()
 
-        val salt = PasswordUtils.createSalt()
-
-        val hash = PasswordUtils.hash(
-            password,
-            salt
+        val userValues = values(
+            "firebase_uid" to uid,
+            "name" to name.trim(),
+            "email" to email.trim()
         )
 
-        try {
-            return writableDatabase.insertOrThrow(
+        if (existingId != null) {
+
+            writableDatabase.update(
                 "users",
-                null,
-                values(
-                    "name" to name.trim(),
-                    "email" to normalizedEmail,
-                    "password_hash" to hash,
-                    "salt" to salt
-                )
+                userValues,
+                "id = ?",
+                arrayOf(existingId.toString())
             )
 
-        } catch (e: SQLiteConstraintException) {
-            throw IllegalArgumentException(
-                "Аккаунт с такой почтой уже существует"
-            )
+            return existingId
         }
+
+        return writableDatabase.insertOrThrow(
+            "users",
+            null,
+            userValues
+        )
     }
 
-    fun login(
-        email: String,
-        password: String
-    ): User? {
+    fun getFirebaseUid(userId: Long): String? {
 
-        val normalizedEmail =
-            email.trim().lowercase(Locale.ROOT)
-
-        return readableDatabase.rawQuery(
-            """
-            SELECT * FROM users
-            WHERE email = ?
-            """.trimIndent(),
-            arrayOf(normalizedEmail)
-        ).use { cursor ->
-
-            if (!cursor.moveToFirst()) {
-                return@use null
-            }
-
-            val isCorrect = PasswordUtils.verify(
-                password,
-                cursor.string("salt"),
-                cursor.string("password_hash")
-            )
-
-            if (!isCorrect) {
-                return@use null
-            }
-
-            User(
-                cursor.long("id"),
-                cursor.string("name"),
-                cursor.string("email")
-            )
-        }
+        return read(
+            "SELECT firebase_uid FROM users WHERE id = ?",
+            arrayOf(userId.toString())
+        ) { cursor ->
+            cursor.string("firebase_uid")
+        }.firstOrNull()
     }
 
     fun getUser(userId: Long): User? {
