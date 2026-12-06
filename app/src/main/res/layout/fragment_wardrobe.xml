@@ -1,29 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/WearlyScreen">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F3EE"
+    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tv_title"
-        style="@style/WearlyTitle"
-        android:text="Мой гардероб" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="8dp">
 
-    <Button
-        android:id="@+id/btn_catalog"
-        style="@style/WearlyButton"
-        android:text="+ Добавить одежду" />
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Мой гардероб"
+            android:textColor="#2C1E18"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
-    <include layout="@layout/layout_clothing_filters" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_catalog"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="+ Каталог"
+            android:textAllCaps="false"
+            android:textColor="#FFFDF9"
+            app:backgroundTint="#5C4033"
+            app:cornerRadius="12dp"
+            app:elevation="0dp" />
+    </LinearLayout>
 
-    <TextView
-        android:id="@+id/tv_empty"
-        style="@style/WearlyText"
-        android:gravity="center"
-        android:visibility="gone" />
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="8dp"
+        app:cardBackgroundColor="#FFFDF9"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#DFD3C3"
+        app:strokeWidth="1dp">
+
+        <include layout="@layout/layout_clothing_filters" />
+    </com.google.android.material.card.MaterialCardView>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_cards"
-        style="@style/WearlyRecycler" />
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingHorizontal="10dp" />
+
+    <TextView
+        android:id="@+id/tv_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="В гардеробе пока пусто"
+        android:textColor="#7A685C"
+        android:textSize="14sp"
+        android:visibility="gone" />
 
 </LinearLayout>

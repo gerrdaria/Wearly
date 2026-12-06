@@ -1,57 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F7F3EE"
     android:fillViewport="true">
 
     <LinearLayout
-        style="@style/WearlyForm"
-        android:gravity="center_vertical">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="36dp">
 
-        <ImageView
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_gravity="center"
-            android:layout_marginBottom="24dp"
-            android:src="@drawable/ic_wearly"
-            android:contentDescription="Логотип Wearly" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="#EDE4D8"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#DFD3C3"
+            app:strokeWidth="1dp">
+
+            <ImageView
+                android:id="@+id/iv_logo"
+                android:layout_width="68dp"
+                android:layout_height="68dp"
+                android:layout_gravity="center"
+                android:contentDescription="Wearly"
+                android:src="@drawable/ic_wearly" />
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
-            style="@style/WearlyTitle"
-            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
             android:text="Wearly"
-            android:textSize="36sp" />
+            android:textColor="#2C1E18"
+            android:textSize="32sp"
+            android:textStyle="bold" />
 
-        <TextView
-            style="@style/WearlyText"
-            android:gravity="center"
-            android:text="Твой гардероб — твой стиль" />
 
-        <EditText
-            android:id="@+id/et_email"
-            style="@style/WearlyInput"
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
             android:hint="Электронная почта"
-            android:inputType="textEmailAddress" />
+            app:boxBackgroundColor="#FFFDF9"
+            app:boxCornerRadiusBottomEnd="14dp"
+            app:boxCornerRadiusBottomStart="14dp"
+            app:boxCornerRadiusTopEnd="14dp"
+            app:boxCornerRadiusTopStart="14dp"
+            app:boxStrokeColor="#8C6D53"
+            app:hintTextColor="#6F5643">
 
-        <EditText
-            android:id="@+id/et_password"
-            style="@style/WearlyInput"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textEmailAddress"
+                android:maxLines="1"
+                android:textColor="#2C1E18" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
             android:hint="Пароль"
-            android:inputType="textPassword"
-            android:saveEnabled="false" />
+            app:boxBackgroundColor="#FFFDF9"
+            app:boxCornerRadiusBottomEnd="14dp"
+            app:boxCornerRadiusBottomStart="14dp"
+            app:boxCornerRadiusTopEnd="14dp"
+            app:boxCornerRadiusTopStart="14dp"
+            app:boxStrokeColor="#8C6D53"
+            app:endIconMode="password_toggle"
+            app:endIconTint="#6F5643"
+            app:hintTextColor="#6F5643">
 
-        <Button
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:textColor="#2C1E18" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_login"
-            style="@style/WearlyButton"
-            android:text="Войти" />
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="24dp"
+            android:text="Войти"
+            android:textAllCaps="false"
+            android:textColor="#FFFDF9"
+            android:textSize="15sp"
+            app:backgroundTint="#5C4033"
+            app:cornerRadius="14dp"
+            app:elevation="0dp" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_register"
-            style="@style/WearlyButton"
-            android:text="Создать аккаунт" />
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="12dp"
+            android:text="Создать аккаунт"
+            android:textAllCaps="false"
+            android:textColor="#4A3529"
+            android:textSize="15sp"
+            app:backgroundTint="#EAE0D2"
+            app:cornerRadius="14dp" />
 
     </LinearLayout>
-
 </ScrollView>

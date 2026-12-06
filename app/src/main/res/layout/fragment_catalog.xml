@@ -1,31 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/WearlyScreen">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F3EE"
+    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tv_title"
-        style="@style/WearlyTitle"
-        android:text="Каталог одежды" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="8dp">
 
-    <Button
-        android:id="@+id/btn_back"
-        style="@style/WearlyButton"
-        android:text="Назад" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_back"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="Назад"
+            android:textAllCaps="false"
+            android:textColor="#4A3529"
+            app:backgroundTint="#EAE0D2"
+            app:cornerRadius="12dp" />
 
-    <include layout="@layout/layout_clothing_filters" />
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="Каталог одежды"
+            android:textColor="#2C1E18"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
-    <TextView
-        android:id="@+id/tv_empty"
-        style="@style/WearlyText"
-        android:gravity="center"
-        android:visibility="gone" />
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="8dp"
+        app:cardBackgroundColor="#FFFDF9"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#DFD3C3"
+        app:strokeWidth="1dp">
 
-    <!-- Сюда автоматически добавляются карточки -->
+        <include layout="@layout/layout_clothing_filters" />
+    </com.google.android.material.card.MaterialCardView>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_cards"
-        style="@style/WearlyRecycler" />
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingHorizontal="10dp" />
+
+    <TextView
+        android:id="@+id/tv_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="Вещи не найдены"
+        android:textColor="#7A685C"
+        android:textSize="14sp"
+        android:visibility="gone" />
 
 </LinearLayout>

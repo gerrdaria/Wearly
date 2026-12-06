@@ -1,19 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <string name="app_name">Wearly</string>
-
-    <string name="wearly_authors">
-        Автор 1: Герасимова Дарья\n
-        Автор 2: Еволенко Алена
-    </string>
-
-    <string name="wearly_about">
-        Wearly — виртуальный гардероб для создания
-        индивидуальных образов и планирования одежды.\n\n
-        Приложение позволяет выбирать одежду из каталога,
-        формировать личный гардероб, сохранять образы,
-        добавлять вещи в избранное и планировать
-        образы на определённые даты.
-    </string>
-
+    <string name="nav_home">Главная</string>
+    <string name="nav_wardrobe">Гардероб</string>
+    <string name="nav_favorites">Избранное</string>
+    <string name="nav_profile">Профиль</string>
 </resources>
