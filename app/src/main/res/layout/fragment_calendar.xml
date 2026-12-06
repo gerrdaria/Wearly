@@ -1,48 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/WearlyScreen">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F3EE"
+    android:fillViewport="true">
 
-    <TextView
-        style="@style/WearlyTitle"
-        android:text="Календарь образов" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <Button
-        android:id="@+id/btn_date"
-        style="@style/WearlyButton"
-        android:text="Выбрать дату" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Календарь образов"
+            android:textColor="#2C1E18"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/tv_plan"
-        style="@style/WearlyText"
-        android:background="@drawable/bg_wearly_card"
-        android:padding="12dp"
-        android:text="На эту дату нет образа" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="#FFFDF9"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#DFD3C3"
+            app:strokeWidth="1dp">
 
-    <Button
-        android:id="@+id/btn_assign_plan"
-        style="@style/WearlyButton"
-        android:text="Назначить образ" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-    <Button
-        android:id="@+id/btn_clear_plan"
-        style="@style/WearlyButton"
-        android:text="Удалить запись" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_date"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:text="Выбрать дату"
+                    android:textAllCaps="false"
+                    android:textColor="#4A3529"
+                    app:backgroundTint="#EDE4D8"
+                    app:cornerRadius="12dp" />
 
-    <TextView
-        style="@style/WearlyText"
-        android:textStyle="bold"
-        android:text="Запланированные образы" />
+                <TextView
+                    android:id="@+id/tv_plan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="План на выбранный день не задан"
+                    android:textColor="#2C1E18"
+                    android:textSize="15sp" />
 
-    <TextView
-        android:id="@+id/tv_empty"
-        style="@style/WearlyText"
-        android:gravity="center"
-        android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_cards"
-        style="@style/WearlyRecycler" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_assign_plan"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="Назначить образ"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFDF9"
+                        app:backgroundTint="#5C4033"
+                        app:cornerRadius="12dp"
+                        app:elevation="0dp" />
 
-</LinearLayout>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_clear_plan"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="Очистить"
+                        android:textAllCaps="false"
+                        android:textColor="#4A3529"
+                        app:backgroundTint="#EAE0D2"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_cards"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:nestedScrollingEnabled="false" />
+
+        <TextView
+            android:id="@+id/tv_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="Запланированных образов нет"
+            android:textColor="#7A685C"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
