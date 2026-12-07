@@ -1,32 +1,62 @@
 package com.studiowardrobe.closet
 
 import android.os.Bundle
+import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.ProgressBar
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import com.google.firebase.auth.FirebaseAuth
+import com.studiowardrobe.closet.data.CloudAccount
+import com.studiowardrobe.closet.data.CloudWardrobe
 import com.studiowardrobe.closet.data.Session
-import com.studiowardrobe.closet.data.WardrobeDb
 import com.studiowardrobe.closet.ui.*
 
 class MainActivity : AppCompatActivity() {
 
-    // Доступ к базе данных и текущей сессии
     val db by lazy {
-        WardrobeDb.getInstance(applicationContext)
+        CloudWardrobe.getInstance(applicationContext)
     }
 
     val session by lazy {
         Session(applicationContext)
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    private val auth by lazy {
+        FirebaseAuth.getInstance()
+    }
 
-        super.onCreate(savedInstanceState)
+    override fun onCreate(
+        savedInstanceState: Bundle?
+    ) {
+
+        val uid = auth.currentUser?.uid
+
+        val readyId = db.readyUserId(uid)
+
+        val canRestore =
+            readyId != null ||
+                    (
+                            uid == null &&
+                                    session.userId == -1L
+                            )
+
+        super.onCreate(
+            if (canRestore) {
+                savedInstanceState
+            } else {
+                null
+            }
+        )
 
         WindowCompat.setDecorFitsSystemWindows(
             window,
@@ -35,7 +65,6 @@ class MainActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_main)
 
-        // Учитываем системные панели и клавиатуру
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main_root)
         ) { view, insets ->
@@ -61,30 +90,86 @@ class MainActivity : AppCompatActivity() {
 
         setupNavigation()
 
-        // Проверяем, существует ли сохранённый аккаунт
-        if (
-            session.userId != -1L &&
-            db.getUser(session.userId) == null
-        ) {
-            session.logout()
-        }
+        when {
 
-        updateNavigation()
+            uid == null -> {
 
-        // При повороте экрана фрагмент восстанавливается
-        // автоматически, поэтому повторно его не создаём
-        if (savedInstanceState == null) {
+                db.clear()
+                session.logout()
 
-            if (session.userId == -1L) {
-                showRoot(LoginFragment())
-            } else {
-                showRoot(HomeFragment())
+                if (
+                    savedInstanceState == null ||
+                    !canRestore
+                ) {
+
+                    showRoot(LoginFragment())
+
+                } else {
+
+                    updateNavigation()
+                }
+            }
+
+            readyId != null -> {
+
+                session.login(readyId)
+
+                if (savedInstanceState == null) {
+
+                    showRoot(HomeFragment())
+
+                } else {
+
+                    updateNavigation()
+                }
+            }
+
+            else -> {
+
+                session.logout()
+
+                showRoot(CloudLoadingFragment())
+
+                restoreAccount()
             }
         }
     }
 
-    // Основные кнопки нижней панели
-    // Основные кнопки нижней панели
+    private fun restoreAccount() {
+
+        Thread {
+
+            val result = runCatching {
+
+                CloudAccount(db).restore()
+            }
+
+            runOnUiThread {
+
+                if (isDestroyed || isFinishing) {
+                    return@runOnUiThread
+                }
+
+                result.onSuccess { id ->
+
+                    signIn(id)
+                }
+
+                result.onFailure { error ->
+
+                    signOut()
+
+                    Toast.makeText(
+                        this,
+                        CloudAccount.errorMessage(error),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+
+        }.start()
+    }
+
     private fun setupNavigation() {
 
         findViewById<Button>(R.id.nav_home)
@@ -108,7 +193,6 @@ class MainActivity : AppCompatActivity() {
             }
     }
 
-    // Переход к основному разделу
     fun showRoot(fragment: Fragment) {
 
         supportFragmentManager.popBackStack(
@@ -118,46 +202,93 @@ class MainActivity : AppCompatActivity() {
 
         supportFragmentManager.beginTransaction()
             .setReorderingAllowed(true)
-            .replace(R.id.main_container, fragment)
+            .replace(
+                R.id.main_container,
+                fragment
+            )
             .commit()
 
         updateNavigation()
     }
 
-    // Открытие вложенной страницы с возвратом назад
     fun open(fragment: Fragment) {
 
         supportFragmentManager.beginTransaction()
             .setReorderingAllowed(true)
-            .replace(R.id.main_container, fragment)
+            .replace(
+                R.id.main_container,
+                fragment
+            )
             .addToBackStack(null)
             .commit()
     }
 
-    // Успешная авторизация
     fun signIn(userId: Long) {
+
+        val currentUid = auth.currentUser?.uid
+
+        if (
+            currentUid == null ||
+            db.getFirebaseUid(userId) != currentUid
+        ) {
+
+            signOut()
+            return
+        }
 
         session.login(userId)
 
         showRoot(HomeFragment())
     }
 
-    // Выход из аккаунта
     fun signOut() {
+
+        auth.signOut()
+
+        db.clear()
 
         session.logout()
 
         showRoot(LoginFragment())
     }
 
-    // Нижняя панель доступна только после входа
     private fun updateNavigation() {
 
-        findViewById<View>(R.id.nav_bar).visibility =
+        findViewById<View>(
+            R.id.nav_bar
+        ).visibility =
+
             if (session.userId == -1L) {
+
                 View.GONE
+
             } else {
+
                 View.VISIBLE
             }
+    }
+}
+
+class CloudLoadingFragment : Fragment() {
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+
+        return FrameLayout(
+            requireContext()
+        ).apply {
+
+            addView(
+                ProgressBar(requireContext()),
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.CENTER
+                )
+            )
+        }
     }
 }

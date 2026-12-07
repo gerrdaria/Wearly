@@ -4,70 +4,104 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F3EE"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/wearly_background">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="14dp"
-        android:paddingBottom="8dp">
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                style="@style/WearlyNewEyebrow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="MY COLLECTION" />
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_wearly"
+                android:tint="@color/wearly_cocoa_primary"
+                android:contentDescription="Логотип Wearly" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/tv_title"
-            android:layout_width="0dp"
+            style="@style/WearlyNewTitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Мой гардероб"
-            android:textColor="#2C1E18"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:text="Мой гардероб" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Твоя личная коллекция одежды" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_catalog"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:text="+ Каталог"
-            android:textAllCaps="false"
-            android:textColor="#FFFDF9"
-            app:backgroundTint="#5C4033"
-            app:cornerRadius="12dp"
-            app:elevation="0dp" />
+            style="@style/WearlyNewPrimary"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="+ Добавить из каталога"
+            app:icon="@drawable/wearly_ic_wardrobe"
+            app:iconGravity="textStart" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_custom_clothing"
+            style="@style/WearlyNewSecondary"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"
+            android:text="+ Добавить свою одежду" />
+
+        <include
+            layout="@layout/layout_clothing_filters" />
+
     </LinearLayout>
 
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="8dp"
-        app:cardBackgroundColor="#FFFDF9"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="0dp"
-        app:strokeColor="#DFD3C3"
-        app:strokeWidth="1dp">
-
-        <include layout="@layout/layout_clothing_filters" />
-    </com.google.android.material.card.MaterialCardView>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_cards"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:paddingHorizontal="10dp" />
+        android:layout_weight="1">
 
-    <TextView
-        android:id="@+id/tv_empty"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="24dp"
-        android:text="В гардеробе пока пусто"
-        android:textColor="#7A685C"
-        android:textSize="14sp"
-        android:visibility="gone" />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_cards"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingHorizontal="12dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="16dp"
+            android:clipToPadding="false" />
+
+        <TextView
+            android:id="@+id/tv_empty"
+            style="@style/WearlyNewBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="24dp"
+            android:background="@drawable/wearly_new_panel"
+            android:gravity="center"
+            android:padding="28dp"
+            android:text="В гардеробе пока пусто"
+            android:textColor="@color/wearly_mocha_muted"
+            android:visibility="gone" />
+
+    </FrameLayout>
 
 </LinearLayout>

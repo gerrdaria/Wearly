@@ -4,151 +4,210 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F3EE"
-    android:fillViewport="true">
+    android:background="@color/wearly_background"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="22dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Создать аккаунт"
-            android:textColor="#2C1E18"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Собери свой цифровой гардероб и образы"
-            android:textColor="#7A685C"
-            android:textSize="14sp" />
-
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:hint="Имя"
-            app:boxBackgroundColor="#FFFDF9"
-            app:boxCornerRadiusBottomEnd="14dp"
-            app:boxCornerRadiusBottomStart="14dp"
-            app:boxCornerRadiusTopEnd="14dp"
-            app:boxCornerRadiusTopStart="14dp"
-            app:boxStrokeColor="#8C6D53"
-            app:hintTextColor="#6F5643">
+            android:orientation="vertical"
+            android:background="@drawable/wearly_new_hero"
+            android:padding="22dp">
 
-            <com.google.android.material.textfield.TextInputEditText
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.18"
+                android:text="WEARLY"
+                android:textColor="@color/wearly_sand_soft"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="serif"
+                android:text="Начни свою историю стиля"
+                android:textColor="@color/wearly_card"
+                android:textSize="29sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Создай личный гардероб и собирай любимые образы"
+                android:textColor="@color/wearly_sand_soft"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <TextView
+            style="@style/WearlyNewTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Регистрация" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Заполни данные для создания аккаунта" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/wearly_new_panel"
+            android:padding="18dp">
+
+            <TextView
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="Имя" />
+
+            <EditText
                 android:id="@+id/et_name"
+                style="@style/WearlyNewInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:hint="Твоё имя"
                 android:inputType="textPersonName"
-                android:maxLines="1"
-                android:textColor="#2C1E18" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:imeOptions="actionNext"
+                android:singleLine="true"
+                android:autofillHints="name" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Электронная почта"
-            app:boxBackgroundColor="#FFFDF9"
-            app:boxCornerRadiusBottomEnd="14dp"
-            app:boxCornerRadiusBottomStart="14dp"
-            app:boxCornerRadiusTopEnd="14dp"
-            app:boxCornerRadiusTopStart="14dp"
-            app:boxStrokeColor="#8C6D53"
-            app:hintTextColor="#6F5643">
+            <TextView
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="6dp"
+                android:text="Электронная почта" />
 
-            <com.google.android.material.textfield.TextInputEditText
+            <EditText
                 android:id="@+id/et_email"
+                style="@style/WearlyNewInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:hint="name@example.com"
                 android:inputType="textEmailAddress"
-                android:maxLines="1"
-                android:textColor="#2C1E18" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:imeOptions="actionNext"
+                android:singleLine="true"
+                android:autofillHints="emailAddress" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Пароль"
-            app:boxBackgroundColor="#FFFDF9"
-            app:boxCornerRadiusBottomEnd="14dp"
-            app:boxCornerRadiusBottomStart="14dp"
-            app:boxCornerRadiusTopEnd="14dp"
-            app:boxCornerRadiusTopStart="14dp"
-            app:boxStrokeColor="#8C6D53"
-            app:endIconMode="password_toggle"
-            app:endIconTint="#6F5643"
-            app:hintTextColor="#6F5643">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/et_password"
+            <TextView
+                style="@style/WearlyNewBody"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPassword"
-                android:maxLines="1"
-                android:textColor="#2C1E18" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="6dp"
+                android:text="Пароль" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Подтвердите пароль"
-            app:boxBackgroundColor="#FFFDF9"
-            app:boxCornerRadiusBottomEnd="14dp"
-            app:boxCornerRadiusBottomStart="14dp"
-            app:boxCornerRadiusTopEnd="14dp"
-            app:boxCornerRadiusTopStart="14dp"
-            app:boxStrokeColor="#8C6D53"
-            app:endIconMode="password_toggle"
-            app:endIconTint="#6F5643"
-            app:hintTextColor="#6F5643">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/et_confirm_password"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPassword"
-                android:maxLines="1"
-                android:textColor="#2C1E18" />
-        </com.google.android.material.textfield.TextInputLayout>
+                app:hintEnabled="false"
+                app:boxBackgroundColor="@color/wearly_card"
+                app:boxStrokeColor="@color/wearly_stroke_field"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/wearly_cocoa_primary">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_create_account"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="24dp"
-            android:text="Создать аккаунт"
-            android:textAllCaps="false"
-            android:textColor="#FFFDF9"
-            android:textSize="15sp"
-            app:backgroundTint="#5C4033"
-            app:cornerRadius="14dp"
-            app:elevation="0dp" />
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="54dp"
+                    android:hint="Придумай пароль"
+                    android:inputType="textPassword"
+                    android:imeOptions="actionNext"
+                    android:singleLine="true"
+                    android:autofillHints="newPassword"
+                    android:textColor="@color/wearly_espresso_dark"
+                    android:textColorHint="@color/wearly_mocha_muted"
+                    android:textSize="14sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                style="@style/WearlyNewMuted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Минимум 8 символов" />
+
+            <TextView
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="6dp"
+                android:text="Подтверждение пароля" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:hintEnabled="false"
+                app:boxBackgroundColor="@color/wearly_card"
+                app:boxStrokeColor="@color/wearly_stroke_field"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/wearly_cocoa_primary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_confirm_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="54dp"
+                    android:hint="Повтори пароль"
+                    android:inputType="textPassword"
+                    android:imeOptions="actionDone"
+                    android:singleLine="true"
+                    android:autofillHints="newPassword"
+                    android:textColor="@color/wearly_espresso_dark"
+                    android:textColorHint="@color/wearly_mocha_muted"
+                    android:textSize="14sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_create_account"
+                style="@style/WearlyNewPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="20dp"
+                android:text="Создать аккаунт" />
+
+        </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_back_login"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
+            style="@style/WearlyNewBack"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp"
-            android:text="Уже есть аккаунт? Войти"
-            android:textAllCaps="false"
-            android:textColor="#6F5643" />
+            android:layout_marginTop="12dp"
+            android:text="Уже есть аккаунт? Войти" />
 
     </LinearLayout>
+
 </ScrollView>

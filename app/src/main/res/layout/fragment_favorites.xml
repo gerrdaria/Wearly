@@ -4,87 +4,122 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F3EE"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@color/wearly_background"
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="14dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_back"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/WearlyNewBack"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:text="Назад"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            app:backgroundTint="#EAE0D2"
-            app:cornerRadius="12dp" />
+            android:layout_height="44dp"
+            android:text="← Назад" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                style="@style/WearlyNewEyebrow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="WEARLY FAVORITES" />
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/wearly_ic_heart"
+                android:contentDescription="Избранное" />
+
+        </LinearLayout>
 
         <TextView
-            android:layout_width="0dp"
+            style="@style/WearlyNewTitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_weight="1"
-            android:text="Избранное"
-            android:textColor="#2C1E18"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:text="Избранное" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:text="Всё, что тебе особенно нравится" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@drawable/wearly_new_panel"
+            android:padding="6dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_favorite_clothes"
+                style="@style/WearlyNewPrimary"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:layout_marginBottom="0dp"
+                android:text="Вещи"
+                app:icon="@drawable/wearly_ic_wardrobe"
+                app:iconGravity="textStart" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_favorite_outfits"
+                style="@style/WearlyNewSecondary"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="0dp"
+                android:text="Образы"
+                app:icon="@drawable/wearly_ic_heart"
+                app:iconGravity="textStart" />
+
+        </LinearLayout>
+
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:orientation="horizontal">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_favorite_clothes"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:text="Вещи"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            app:backgroundTint="#EAE0D2"
-            app:cornerRadius="12dp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_favorite_outfits"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="6dp"
-            android:layout_weight="1"
-            android:text="Образы"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            app:backgroundTint="#EAE0D2"
-            app:cornerRadius="12dp" />
-    </LinearLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_cards"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="12dp"
-        android:layout_weight="1" />
+        android:layout_weight="1">
 
-    <TextView
-        android:id="@+id/tv_empty"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="24dp"
-        android:text="В избранном пока ничего нет"
-        android:textColor="#7A685C"
-        android:textSize="14sp"
-        android:visibility="gone" />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_cards"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="16dp"
+            android:clipToPadding="false" />
+
+        <TextView
+            android:id="@+id/tv_empty"
+            style="@style/WearlyNewBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="24dp"
+            android:background="@drawable/wearly_new_panel"
+            android:gravity="center"
+            android:padding="28dp"
+            android:text="В избранном пока ничего нет"
+            android:textColor="@color/wearly_mocha_muted"
+            android:visibility="gone" />
+
+    </FrameLayout>
 
 </LinearLayout>

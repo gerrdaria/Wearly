@@ -1,109 +1,180 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F3EE"
-    android:fillViewport="true">
+    android:background="@color/wearly_background"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
-        <com.google.android.material.card.MaterialCardView
+        <TextView
+            style="@style/WearlyNewEyebrow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="#FFFDF9"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="0dp"
-            app:strokeColor="#DFD3C3"
-            app:strokeWidth="1dp">
+            android:text="WEARLY ACCOUNT" />
 
-            <LinearLayout
+        <TextView
+            style="@style/WearlyNewTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Мой профиль" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:text="Твоё личное пространство" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/wearly_new_hero"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="22dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                app:cardBackgroundColor="@color/wearly_sand_soft"
+                app:cardCornerRadius="38dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="20dp"
+                    android:src="@drawable/wearly_ic_profile"
+                    android:tint="@color/wearly_cocoa_primary"
+                    android:contentDescription="Профиль пользователя" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tv_profile_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+                android:layout_marginTop="12dp"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:text="Пользователь"
+                android:textColor="@color/wearly_card"
+                android:textSize="28sp" />
 
-                <TextView
-                    android:id="@+id/tv_profile_name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Пользователь"
-                    android:textColor="#2C1E18"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tv_profile_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="name@example.com"
+                android:textColor="@color/wearly_sand_soft"
+                android:textSize="14sp" />
 
-                <TextView
-                    android:id="@+id/tv_profile_email"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="email@example.com"
-                    android:textColor="#7A685C"
-                    android:textSize="14sp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_edit_name"
+                style="@style/WearlyNewSecondary"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="0dp"
+                android:text="Изменить имя" />
 
-                <TextView
-                    android:id="@+id/tv_statistics"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="Статистика гардероба"
-                    android:textColor="#4A3529"
-                    android:textSize="14sp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_edit_name"
-            style="@style/Widget.Material3.Button.TonalButton"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="14dp"
-            android:text="Изменить имя"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            app:backgroundTint="#EAE0D2"
-            app:cornerRadius="14dp" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:background="@drawable/wearly_new_panel"
+            android:padding="18dp">
+
+            <TextView
+                style="@style/WearlyNewEyebrow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="МОЯ АКТИВНОСТЬ" />
+
+            <TextView
+                style="@style/WearlyNewHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Статистика гардероба" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginBottom="14dp"
+                android:background="@color/wearly_border_warm" />
+
+            <TextView
+                android:id="@+id/tv_statistics"
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="7dp"
+                android:textColor="@color/wearly_cocoa_primary"
+                android:text="Всего вещей: 0&#10;Создано образов: 0" />
+
+        </LinearLayout>
+
+        <TextView
+            style="@style/WearlyNewHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Настройки и информация" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_favorites"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/WearlyNewSecondary"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="10dp"
-            android:text="Избранное"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            app:backgroundTint="#EAE0D2"
-            app:cornerRadius="14dp" />
+            android:layout_height="54dp"
+            android:text="Моё избранное"
+            app:icon="@drawable/wearly_ic_heart"
+            app:iconGravity="textStart" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_about"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/WearlyNewSecondary"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="10dp"
+            android:layout_height="54dp"
             android:text="О приложении"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            app:backgroundTint="#EDE4D8"
-            app:cornerRadius="14dp" />
+            app:icon="@drawable/ic_wearly"
+            app:iconGravity="textStart" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="14dp"
+            android:background="@color/wearly_border_warm" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_logout"
+            style="@style/WearlyNewDanger"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="18dp"
-            android:text="Выйти из аккаунта"
-            android:textAllCaps="false"
-            android:textColor="#FFFDF9"
-            app:backgroundTint="#5C4033"
-            app:cornerRadius="14dp"
-            app:elevation="0dp" />
+            android:layout_height="54dp"
+            android:text="Выйти из аккаунта" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:text="Wearly" />
 
     </LinearLayout>
-</ScrollView>
+
+</androidx.core.widget.NestedScrollView>

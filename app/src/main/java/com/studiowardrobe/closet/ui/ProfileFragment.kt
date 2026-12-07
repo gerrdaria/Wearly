@@ -1,5 +1,6 @@
 package com.studiowardrobe.closet.ui
-
+import android.widget.Button
+import com.studiowardrobe.closet.data.CloudAccount
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -99,11 +100,30 @@ class ProfileFragment :
 
                     } else {
 
-                        db.updateName(userId, name)
+                        val cloud = CloudAccount(db)
+                        val currentUserId = userId
 
-                        render()
+                        authJob(
+                            button = v<Button>(R.id.btn_edit_name),
+                            task = {
+                                cloud.changeName(currentUserId, name)
+                            }
+                        ) { result ->
 
-                        message("Имя изменено")
+                            result.onSuccess {
+
+                                render()
+
+                                message("Имя изменено")
+                            }
+
+                            result.onFailure { error ->
+
+                                message(
+                                    CloudAccount.errorMessage(error)
+                                )
+                            }
+                        }
                     }
                 }
                 .show()

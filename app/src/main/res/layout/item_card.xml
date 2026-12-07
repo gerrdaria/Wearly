@@ -4,86 +4,126 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
-    app:cardBackgroundColor="#FFFDF9"
+    android:layout_margin="5dp"
+    app:cardBackgroundColor="@color/wearly_card"
     app:cardCornerRadius="18dp"
     app:cardElevation="0dp"
-    app:strokeColor="#DFD3C3"
+    app:strokeColor="@color/wearly_border_warm"
     app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="9dp">
 
-        <GridLayout
+        <FrameLayout
             android:id="@+id/card_images"
             android:layout_width="match_parent"
-            android:layout_height="180dp"
-            android:background="#EDE4D8"
-            android:columnCount="2"
-            android:rowCount="2">
+            android:layout_height="168dp"
+            android:background="@drawable/wearly_new_photo"
+            android:clipToOutline="true">
 
-            <ImageView
-                android:id="@+id/card_image_1"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_columnWeight="1"
-                android:layout_rowWeight="1"
-                android:contentDescription="Изображение 1"
-                android:scaleType="centerCrop" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
 
-            <ImageView
-                android:id="@+id/card_image_2"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_columnWeight="1"
-                android:layout_rowWeight="1"
-                android:contentDescription="Изображение 2"
-                android:scaleType="centerCrop" />
+                <LinearLayout
+                    android:id="@+id/card_top_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
 
-            <ImageView
-                android:id="@+id/card_image_3"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_columnWeight="1"
-                android:layout_rowWeight="1"
-                android:contentDescription="Изображение 3"
-                android:scaleType="centerCrop" />
+                    <ImageView
+                        android:id="@+id/card_image_1"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="Изображение одежды" />
 
-            <ImageView
-                android:id="@+id/card_image_4"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_columnWeight="1"
-                android:layout_rowWeight="1"
-                android:contentDescription="Изображение 4"
-                android:scaleType="centerCrop" />
-        </GridLayout>
+                    <ImageView
+                        android:id="@+id/card_image_2"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="Изображение одежды"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/card_bottom_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/card_image_3"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="Изображение одежды" />
+
+                    <ImageView
+                        android:id="@+id/card_image_4"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="Изображение одежды"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/card_favorite"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="6dp"
+                android:background="@drawable/wearly_new_field"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="10dp"
+                android:src="@drawable/wearly_ic_heart"
+                android:scaleType="fitCenter"
+                android:contentDescription="Добавить в избранное"
+                android:visibility="gone" />
+
+        </FrameLayout>
 
         <TextView
             android:id="@+id/card_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
+            android:fontFamily="sans-serif-medium"
             android:ellipsize="end"
-            android:maxLines="1"
-            android:text="Название"
-            android:textColor="#2C1E18"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:maxLines="2"
+            android:text="Название вещи"
+            android:textColor="@color/wearly_espresso_dark"
+            android:textSize="15sp" />
 
         <TextView
             android:id="@+id/card_subtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="4dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:text="Описание"
-            android:textColor="#7A685C"
-            android:textSize="13sp" />
+            android:text="Характеристики"
+            android:textColor="@color/wearly_mocha_muted"
+            android:textSize="12sp" />
 
     </LinearLayout>
+
 </com.google.android.material.card.MaterialCardView>

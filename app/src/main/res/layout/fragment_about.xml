@@ -1,92 +1,227 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F3EE"
-    android:fillViewport="true">
+    android:background="@color/wearly_background"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_back"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/WearlyNewBack"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:text="Назад"
-            android:textAllCaps="false"
-            android:textColor="#4A3529"
-            app:backgroundTint="#EAE0D2"
-            app:cornerRadius="12dp" />
+            android:layout_height="44dp"
+            android:text="← Назад" />
 
-        <com.google.android.material.card.MaterialCardView
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:background="@drawable/wearly_new_hero"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="16dp">
+
+            <ImageView
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:src="@drawable/ic_wearly"
+                android:tint="@color/wearly_card"
+                android:contentDescription="Логотип Wearly" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:fontFamily="serif"
+                android:text="Wearly"
+                android:textColor="@color/wearly_card"
+                android:textSize="32sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="Твой стиль. Твои правила."
+                android:textColor="@color/wearly_sand_soft"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            app:cardBackgroundColor="#FFFDF9"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="0dp"
-            app:strokeColor="#DFD3C3"
-            app:strokeWidth="1dp">
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:background="@drawable/wearly_new_panel"
+            android:padding="18dp">
+
+            <TextView
+                style="@style/WearlyNewHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="О приложении" />
+
+            <TextView
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Wearly - мобильное приложение для организации личного виртуального гардероба, создания образов и планирования одежды на каждый день."
+                android:textColor="@color/wearly_mocha_muted" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="16dp"
+                android:background="@color/wearly_border_warm" />
+
+            <TextView
+                style="@style/WearlyNewHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Возможности Wearly" />
+
+            <TextView
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="7dp"
+                android:text="• Каталог одежды с поиском и фильтрацией&#10;• Личный виртуальный гардероб&#10;• Создание и редактирование образов&#10;• Избранные вещи и образы&#10;• Календарь планирования одежды&#10;• Персональная статистика"
+                android:textColor="@color/wearly_mocha_muted" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:background="@drawable/wearly_new_panel"
+            android:padding="18dp">
+
+            <TextView
+                style="@style/WearlyNewEyebrow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="КОМАНДА ПРОЕКТА" />
+
+            <TextView
+                style="@style/WearlyNewHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Разработчики" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="10dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    app:cardBackgroundColor="@color/wearly_sand_soft"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="ГД"
+                        android:textColor="@color/wearly_cocoa_primary"
+                        android:textSize="16sp" />
+
+                </com.google.android.material.card.MaterialCardView>
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="О приложении Wearly"
-                    android:textColor="#2C1E18"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Герасимова Дарья Юрьевна"
+                    android:textColor="@color/wearly_espresso_dark"
+                    android:textSize="16sp" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="Wearly — мобильное приложение для ведения цифрового гардероба, поиска и фильтрации одежды, составления образов и планирования луков в календаре."
-                    android:textColor="#4A3529"
-                    android:textSize="14sp" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="16dp"
-                    android:background="#DFD3C3" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Разработчики"
-                    android:textColor="#2C1E18"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="1. Еволенко Алёна Александровна"
-                    android:textColor="#4A3529"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="2. Соавтор проекта (укажите данные второго разработчика)"
-                    android:textColor="#7A685C"
-                    android:textSize="14sp" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="8dp"
+                android:background="@color/wearly_border_warm" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="10dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    app:cardBackgroundColor="@color/wearly_sand_soft"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="ЕА"
+                        android:textColor="@color/wearly_cocoa_primary"
+                        android:textSize="16sp" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Еволенко Алёна Александровна"
+                    android:textColor="@color/wearly_espresso_dark"
+                    android:textSize="16sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:gravity="center"
+            android:fontFamily="serif"
+            android:text="Satbayev University"
+            android:textColor="@color/wearly_cocoa_primary"
+            android:textSize="18sp" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Курсовой проект · 2026" />
 
     </LinearLayout>
-</ScrollView>
+
+</androidx.core.widget.NestedScrollView>

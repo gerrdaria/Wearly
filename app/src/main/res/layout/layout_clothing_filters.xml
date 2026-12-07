@@ -1,66 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#FFFDF9"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:background="@drawable/wearly_new_panel"
+    android:padding="14dp">
 
-    <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+    <TextView
+        style="@style/WearlyNewEyebrow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ПОИСК И ФИЛЬТРЫ" />
+
+    <EditText
+        android:id="@+id/et_search"
+        style="@style/WearlyNewInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Поиск по названию"
-        app:boxBackgroundColor="#F7F3EE"
-        app:boxCornerRadiusBottomEnd="12dp"
-        app:boxCornerRadiusBottomStart="12dp"
-        app:boxCornerRadiusTopEnd="12dp"
-        app:boxCornerRadiusTopStart="12dp"
-        app:boxStrokeColor="#8C6D53">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/et_search"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="text"
-            android:maxLines="1"
-            android:textColor="#2C1E18" />
-    </com.google.android.material.textfield.TextInputLayout>
+        android:inputType="text"
+        android:imeOptions="actionSearch"
+        android:singleLine="true"
+        android:textSize="14sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:orientation="horizontal">
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
 
-        <Spinner
-            android:id="@+id/sp_category"
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_marginEnd="6dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#EDE4D8"
-            android:paddingHorizontal="8dp" />
+            android:layout_marginEnd="5dp"
+            android:orientation="vertical">
 
-        <Spinner
-            android:id="@+id/sp_color"
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="Категория"
+                android:textColor="@color/wearly_cocoa_primary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/wearly_new_field"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="4dp">
+
+                <Spinner
+                    android:id="@+id/sp_category"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="@color/wearly_cocoa_primary"
+                    android:popupBackground="@color/wearly_card"
+                    android:spinnerMode="dropdown"
+                    android:contentDescription="Категория одежды" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:layout_marginHorizontal="3dp"
-            android:layout_weight="1"
-            android:background="#EDE4D8"
-            android:paddingHorizontal="8dp" />
+            android:orientation="vertical">
 
-        <Spinner
-            android:id="@+id/sp_season"
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="Цвет"
+                android:textColor="@color/wearly_cocoa_primary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/wearly_new_field"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="4dp">
+
+                <Spinner
+                    android:id="@+id/sp_color"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="@color/wearly_cocoa_primary"
+                    android:popupBackground="@color/wearly_card"
+                    android:spinnerMode="dropdown"
+                    android:contentDescription="Цвет одежды" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="6dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#EDE4D8"
-            android:paddingHorizontal="8dp" />
+            android:layout_marginStart="5dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="Сезон"
+                android:textColor="@color/wearly_cocoa_primary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/wearly_new_field"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="4dp">
+
+                <Spinner
+                    android:id="@+id/sp_season"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="@color/wearly_cocoa_primary"
+                    android:popupBackground="@color/wearly_card"
+                    android:spinnerMode="dropdown"
+                    android:contentDescription="Сезон одежды" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
     </LinearLayout>
 
 </LinearLayout>

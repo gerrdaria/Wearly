@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <color name="wearly_background">#F7F3EE</color>
     <color name="wearly_card">#FFFDF9</color>
     <color name="wearly_sand_soft">#EDE4D8</color>
@@ -12,4 +13,5 @@
     <color name="wearly_stroke_field">#8C6D53</color>
     <color name="wearly_danger_bg">#F3E3DE</color>
     <color name="wearly_danger_text">#8B3A2B</color>
+
 </resources>

@@ -4,162 +4,211 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F3EE"
-    android:fillViewport="true">
+    android:background="@color/wearly_background"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardBackgroundColor="#FFFDF9"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="0dp"
-            app:strokeColor="#DFD3C3"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
-
-                <TextView
-                    android:id="@+id/tv_greeting"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Привет, стиль!"
-                    android:textColor="#2C1E18"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tv_home_stats"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Вещей в гардеробе: 0 • Образов: 0"
-                    android:textColor="#7A685C"
-                    android:textSize="14sp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:cardBackgroundColor="#EDE4D8"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="0dp"
-            app:strokeColor="#DFD3C3"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <TextView
-                    android:id="@+id/tv_today"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Образ на сегодня не выбран"
-                    android:textColor="#3E2723"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_today_calendar"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="Календарь"
-                    android:textAllCaps="false"
-                    android:textColor="#4A3529"
-                    app:backgroundTint="#FFFDF9"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        android:padding="18dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:orientation="horizontal">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="serif"
+                android:text="Wearly"
+                android:textColor="@color/wearly_cocoa_primary"
+                android:textSize="34sp" />
+
+            <ImageView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:contentDescription="Логотип Wearly"
+                android:src="@drawable/ic_wearly"
+                android:tint="@color/wearly_cocoa_primary" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/wearly_border_warm"
+            android:layout_marginBottom="18dp" />
+
+        <TextView
+            android:id="@+id/tv_greeting"
+            style="@style/WearlyNewTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Привет!" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:text="Твой стиль начинается здесь." />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/wearly_new_hero"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.08"
+                android:text="ТВОЙ ВИРТУАЛЬНЫЙ ГАРДЕРОБ"
+                android:textColor="@color/wearly_sand_soft"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tv_home_stats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="serif"
+                android:text="Вещей: 0&#10;Образов: 0"
+                android:textColor="@color/wearly_card"
+                android:textSize="26sp"
+                android:lineSpacingExtra="6dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_catalog"
-                style="@style/Widget.Material3.Button.TonalButton"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:text="Каталог"
-                android:textAllCaps="false"
-                android:textColor="#4A3529"
-                app:backgroundTint="#EAE0D2"
-                app:cornerRadius="14dp" />
+                style="@style/WearlyNewSecondary"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Открыть каталог"
+                app:icon="@drawable/wearly_ic_wardrobe"
+                app:iconGravity="textStart" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/wearly_new_panel"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/WearlyNewHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="План на сегодня" />
+
+            <TextView
+                android:id="@+id/tv_today"
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:text="На сегодня образ ещё не запланирован"
+                android:textColor="@color/wearly_mocha_muted" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_today_calendar"
+                style="@style/WearlyNewSecondary"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Открыть календарь" />
+
+        </LinearLayout>
+
+        <TextView
+            style="@style/WearlyNewHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Мои образы" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Экспериментируй с сочетаниями одежды" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_my_outfits"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/WearlyNewSecondary"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="6dp"
+                android:layout_height="54dp"
                 android:layout_weight="1"
-                android:text="Мои образы"
-                android:textAllCaps="false"
-                android:textColor="#4A3529"
-                app:backgroundTint="#EAE0D2"
-                app:cornerRadius="14dp" />
+                android:layout_marginEnd="5dp"
+                android:text="Мои образы" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_create_outfit"
+                style="@style/WearlyNewPrimary"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_weight="1"
+                android:layout_marginStart="5dp"
+                android:text="+ Создать" />
+
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_create_outfit"
+        <View
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="10dp"
-            android:text="Создать образ"
-            android:textAllCaps="false"
-            android:textColor="#FFFDF9"
-            app:backgroundTint="#5C4033"
-            app:cornerRadius="14dp"
-            app:elevation="0dp" />
+            android:layout_height="1dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"
+            android:background="@color/wearly_border_warm" />
 
         <TextView
+            style="@style/WearlyNewHeading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="8dp"
-            android:text="Подборка и недавнее"
-            android:textColor="#2C1E18"
-            android:textSize="17sp"
-            android:textStyle="bold" />
+            android:text="Недавно добавленные" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Последние вещи из твоего гардероба" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_cards"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false" />
+            android:nestedScrollingEnabled="false"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp" />
 
         <TextView
             android:id="@+id/tv_empty"
+            style="@style/WearlyNewMuted"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/wearly_new_panel"
             android:gravity="center"
             android:padding="24dp"
-            android:text="Пока нет карточек для отображения"
-            android:textColor="#7A685C"
-            android:textSize="14sp"
+            android:text="Добавьте первые вещи из каталога"
             android:visibility="gone" />
 
     </LinearLayout>
+
 </androidx.core.widget.NestedScrollView>

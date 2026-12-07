@@ -4,111 +4,169 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F3EE"
-    android:fillViewport="true">
+    android:background="@color/wearly_background"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Календарь образов"
-            android:textColor="#2C1E18"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-        <com.google.android.material.card.MaterialCardView
+            <TextView
+                style="@style/WearlyNewEyebrow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="WEARLY PLANNER" />
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_wearly"
+                android:tint="@color/wearly_cocoa_primary"
+                android:contentDescription="Логотип Wearly" />
+
+        </LinearLayout>
+
+        <TextView
+            style="@style/WearlyNewTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Календарь образов" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:text="Планируй свой стиль заранее" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/wearly_new_hero"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginBottom="10dp"
+                android:src="@drawable/wearly_ic_calendar"
+                android:tint="@color/wearly_card"
+                android:contentDescription="Календарь" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.08"
+                android:text="ВЫБРАННАЯ ДАТА"
+                android:textColor="@color/wearly_sand_soft"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_date"
+                style="@style/WearlyNewSecondary"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="0dp"
+                android:text="Выбрать дату"
+                android:textSize="16sp"
+                app:icon="@drawable/wearly_ic_calendar"
+                app:iconGravity="textStart" />
+
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            app:cardBackgroundColor="#FFFDF9"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="0dp"
-            app:strokeColor="#DFD3C3"
-            app:strokeWidth="1dp">
+            android:orientation="vertical"
+            android:background="@drawable/wearly_new_panel"
+            android:padding="18dp">
 
-            <LinearLayout
+            <TextView
+                style="@style/WearlyNewHeading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:text="План на день" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_date"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:text="Выбрать дату"
-                    android:textAllCaps="false"
-                    android:textColor="#4A3529"
-                    app:backgroundTint="#EDE4D8"
-                    app:cornerRadius="12dp" />
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginBottom="12dp"
+                android:background="@color/wearly_border_warm" />
 
-                <TextView
-                    android:id="@+id/tv_plan"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="План на выбранный день не задан"
-                    android:textColor="#2C1E18"
-                    android:textSize="15sp" />
+            <TextView
+                android:id="@+id/tv_plan"
+                style="@style/WearlyNewBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="На эту дату нет образа"
+                android:textColor="@color/wearly_mocha_muted" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_assign_plan"
+                style="@style/WearlyNewPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Назначить образ"
+                app:icon="@drawable/wearly_ic_wardrobe"
+                app:iconGravity="textStart" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btn_assign_plan"
-                        android:layout_width="0dp"
-                        android:layout_height="46dp"
-                        android:layout_marginEnd="6dp"
-                        android:layout_weight="1"
-                        android:text="Назначить образ"
-                        android:textAllCaps="false"
-                        android:textColor="#FFFDF9"
-                        app:backgroundTint="#5C4033"
-                        app:cornerRadius="12dp"
-                        app:elevation="0dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_clear_plan"
+                style="@style/WearlyNewDanger"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="4dp"
+                android:text="Очистить план" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btn_clear_plan"
-                        style="@style/Widget.Material3.Button.TonalButton"
-                        android:layout_width="0dp"
-                        android:layout_height="46dp"
-                        android:layout_marginStart="6dp"
-                        android:layout_weight="1"
-                        android:text="Очистить"
-                        android:textAllCaps="false"
-                        android:textColor="#4A3529"
-                        app:backgroundTint="#EAE0D2"
-                        app:cornerRadius="12dp" />
-                </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <TextView
+            style="@style/WearlyNewHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Запланированные образы" />
+
+        <TextView
+            style="@style/WearlyNewMuted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Твои сочетания на выбранные даты" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_cards"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:nestedScrollingEnabled="false" />
+            android:nestedScrollingEnabled="false"
+            android:clipToPadding="false" />
 
         <TextView
             android:id="@+id/tv_empty"
+            style="@style/WearlyNewMuted"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/wearly_new_panel"
             android:gravity="center"
-            android:padding="24dp"
-            android:text="Запланированных образов нет"
-            android:textColor="#7A685C"
-            android:textSize="14sp"
+            android:padding="28dp"
+            android:text="Запланированных образов пока нет"
             android:visibility="gone" />
 
     </LinearLayout>
+
 </androidx.core.widget.NestedScrollView>
