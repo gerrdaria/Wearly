@@ -12,14 +12,14 @@ class Session(context: Context) {
     val userId: Long
         get() = preferences.getLong("user_id", -1L)
 
-    // Сохранение текущего пользователя
+
     fun login(id: Long) {
         preferences.edit()
             .putLong("user_id", id)
             .apply()
     }
 
-    // Выход из аккаунта
+
     fun logout() {
         preferences.edit()
             .remove("user_id")

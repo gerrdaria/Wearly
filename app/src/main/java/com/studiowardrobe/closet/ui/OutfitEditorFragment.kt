@@ -68,7 +68,7 @@ class OutfitEditorFragment :
 
         selectedIds.clear()
 
-        // Восстановление выбора при повороте экрана
+
         val restoredIds = savedInstanceState
             ?.getLongArray("selected_ids")
 
@@ -104,8 +104,7 @@ class OutfitEditorFragment :
 
                 clothingCard(clothing) {
 
-                    // Нажатие на карточку позволяет
-                    // убрать вещь из текущего образа
+
                     AlertDialog.Builder(requireContext())
                         .setTitle("Убрать вещь?")
                         .setMessage(clothing.name)
@@ -130,7 +129,7 @@ class OutfitEditorFragment :
             )
         }
 
-        // Выбор одежды с помощью диалога
+
         click(R.id.btn_select_clothes) {
 
             val wardrobe = db.getWardrobe(userId)
@@ -185,7 +184,7 @@ class OutfitEditorFragment :
                 .show()
         }
 
-        // Сохранение образа
+
         click(R.id.btn_save_outfit) {
 
             val name = outfitName.text
@@ -245,8 +244,7 @@ class OutfitEditorFragment :
         val favoriteButton =
             v<Button>(R.id.btn_outfit_favorite)
 
-        // Удаление и избранное доступны
-        // только для уже сохранённого образа
+
         if (existingOutfit == null) {
 
             deleteButton.visibility = View.GONE
