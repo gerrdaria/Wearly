@@ -5,7 +5,7 @@
     android:viewportWidth="96"
     android:viewportHeight="96">
 
-    <!-- Крючок -->
+
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M48,38 C48,33.5 44.5,31 44.5,27.5 C44.5,24.2 47,22 49.8,22 C52.6,22 55,24.2 55,27.5 C55,30 53.2,31.6 51.5,32.6"
@@ -14,7 +14,7 @@
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 
-    <!-- Плавные плечики вешалки -->
+
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M48,38 L20,58 C18.5,59.1 19.3,61.5 21.2,61.5 L74.8,61.5 C76.7,61.5 77.5,59.1 76,58 Z"
@@ -23,7 +23,7 @@
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 
-    <!-- Тонкий акцентный штрих под вешалкой -->
+
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M34,68 L62,68"

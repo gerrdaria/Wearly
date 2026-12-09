@@ -117,7 +117,7 @@ private class ClothingDrawable(
         canvas.restore()
     }
 
-    // Рисование многоугольника с контуром
+
     private fun shape(
         canvas: Canvas,
         vararg points: Float
