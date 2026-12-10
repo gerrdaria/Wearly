@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="WearlyChoiceDialog"
+        parent="ThemeOverlay.Material3.MaterialAlertDialog">
+
+        <item name="colorSurface">@color/wearly_background</item>
+        <item name="colorOnSurface">@color/wearly_espresso_dark</item>
+        <item name="colorOnSurfaceVariant">@color/wearly_espresso_dark</item>
+
+        <item name="colorPrimary">@color/wearly_accent</item>
+        <item name="colorControlActivated">@color/wearly_accent</item>
+        <item name="colorControlNormal">@color/wearly_mocha_muted</item>
+
+        <item name="android:colorControlActivated">@color/wearly_accent</item>
+        <item name="android:colorControlNormal">@color/wearly_mocha_muted</item>
+
+        <item name="android:textColorPrimary">@color/wearly_espresso_dark</item>
+        <item name="android:textColorSecondary">@color/wearly_mocha_muted</item>
+
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+
+        <item name="alertDialogStyle">@style/WearlyDialogContainer</item>
+
+        <item name="materialAlertDialogBodyTextStyle">@style/WearlyDialogBody</item>
+
+    </style>
+
+    <style name="WearlyDialogContainer"
+        parent="MaterialAlertDialog.Material3">
+
+        <item name="backgroundTint">@color/wearly_background</item>
+        <item name="shapeAppearance">@style/WearlyDialogShape</item>
+        <item name="shapeAppearanceOverlay">@null</item>
+
+    </style>
+
+    <style name="WearlyDialogShape"
+        parent="ShapeAppearance.Material3.MediumComponent">
+
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+
+    </style>
+
+    <style name="WearlyDialogBody"
+        parent="MaterialAlertDialog.Material3.Body.Text">
+
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/wearly_espresso_dark</item>
+        <item name="android:fontFamily">sans-serif</item>
+
+    </style>
+
+</resources>

@@ -172,7 +172,7 @@ class ClothingDetailFragment :
 
             if (clothing.isCustom) {
 
-                AlertDialog.Builder(requireContext())
+                com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.WearlyChoiceDialog)
 
                     .setTitle("Удаление своей вещи")
 
@@ -244,7 +244,7 @@ class ClothingDetailFragment :
                 )
             ) {
 
-                AlertDialog.Builder(requireContext())
+                com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.WearlyChoiceDialog)
 
                     .setTitle("Удаление вещи")
 

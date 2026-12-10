@@ -1,186 +1,49 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/wearly_background"
-    android:fillViewport="true"
-    android:clipToPadding="false">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/wearly_background" android:fillViewport="true" android:clipToPadding="false">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_vertical"
-        android:padding="22dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_vertical" android:padding="22dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:background="@drawable/wearly_new_hero"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:paddingTop="16dp"
-            android:paddingBottom="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:background="@drawable/wearly_new_hero" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="16dp" android:paddingBottom="16dp" android:minHeight="170dp" android:padding="16dp">
 
-            <ImageView
-                android:id="@+id/iv_logo"
-                android:layout_width="52dp"
-                android:layout_height="52dp"
-                android:contentDescription="Логотип Wearly"
-                android:src="@drawable/ic_wearly"
-                android:tint="@color/wearly_card" />
+            <ImageView android:id="@+id/iv_logo" android:layout_width="48dp" android:layout_height="48dp" android:contentDescription="Логотип Wearly" android:src="@drawable/ic_wearly" android:tint="@color/wearly_card" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:fontFamily="serif"
-                android:text="Wearly"
-                android:textColor="@color/wearly_card"
-                android:textSize="32sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:fontFamily="sans-serif-medium" android:text="Wearly" android:textColor="@color/wearly_card" android:textSize="30sp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Твой стиль. Твои правила."
-                android:textColor="@color/wearly_sand_soft"
-                android:textSize="13sp"
-                android:gravity="center" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Твой стиль. Твои правила." android:textColor="@color/wearly_sand_soft" android:textSize="14sp" android:gravity="center" android:fontFamily="sans-serif" />
 
         </LinearLayout>
 
-        <TextView
-            style="@style/WearlyNewTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="26dp"
-            android:text="С возвращением!" />
+        <TextView style="@style/WearlyNewTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="С возвращением!" />
 
-        <TextView
-            style="@style/WearlyNewMuted"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="18dp"
-            android:text="Войди в свой виртуальный гардероб" />
+        <TextView style="@style/WearlyNewMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="18dp" android:text="Войди в свой виртуальный гардероб" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/wearly_new_panel"
-            android:padding="18dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/wearly_new_panel" android:padding="18dp">
 
-            <TextView
-                style="@style/WearlyNewBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="Электронная почта" />
+            <TextView style="@style/WearlyNewBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="Электронная почта" />
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:hintEnabled="false"
-                app:boxBackgroundColor="@color/wearly_card"
-                app:boxStrokeColor="@color/wearly_stroke_field"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
+            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" app:hintEnabled="false" app:boxBackgroundColor="@color/wearly_card" app:boxStrokeColor="@color/wearly_stroke_field" app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_email"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="54dp"
-                    android:hint="name@example.com"
-                    android:inputType="textEmailAddress"
-                    android:imeOptions="actionNext"
-                    android:singleLine="true"
-                    android:autofillHints="emailAddress"
-                    android:textColor="@color/wearly_espresso_dark"
-                    android:textColorHint="@color/wearly_mocha_muted"
-                    android:textSize="14sp" />
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/et_email" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="54dp" android:hint="name@example.com" android:inputType="textEmailAddress" android:imeOptions="actionNext" android:singleLine="true" android:autofillHints="emailAddress" android:textColor="@color/wearly_espresso_dark" android:textColorHint="@color/wearly_mocha_muted" android:textSize="14sp" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
-            <TextView
-                style="@style/WearlyNewBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="8dp"
-                android:text="Пароль" />
+            <TextView style="@style/WearlyNewBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:text="Пароль" />
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:hintEnabled="false"
-                app:boxBackgroundColor="@color/wearly_card"
-                app:boxStrokeColor="@color/wearly_stroke_field"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:endIconMode="password_toggle"
-                app:endIconTint="@color/wearly_cocoa_primary">
+            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" app:hintEnabled="false" app:boxBackgroundColor="@color/wearly_card" app:boxStrokeColor="@color/wearly_stroke_field" app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp" app:endIconMode="password_toggle" app:endIconTint="@color/wearly_cocoa_primary">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_password"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="54dp"
-                    android:hint="Введите пароль"
-                    android:inputType="textPassword"
-                    android:imeOptions="actionDone"
-                    android:singleLine="true"
-                    android:autofillHints="password"
-                    android:textColor="@color/wearly_espresso_dark"
-                    android:textColorHint="@color/wearly_mocha_muted"
-                    android:textSize="14sp" />
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/et_password" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="54dp" android:hint="Введите пароль" android:inputType="textPassword" android:imeOptions="actionDone" android:singleLine="true" android:autofillHints="password" android:textColor="@color/wearly_espresso_dark" android:textColorHint="@color/wearly_mocha_muted" android:textSize="14sp" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_login"
-                style="@style/WearlyNewPrimary"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="22dp"
-                android:text="Войти" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_login" style="@style/WearlyNewPrimary" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="22dp" android:text="Войти" />
 
         </LinearLayout>
 
-        <TextView
-            style="@style/WearlyNewMuted"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            android:gravity="center"
-            android:text="Ещё нет аккаунта?" />
+        <TextView style="@style/WearlyNewMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:gravity="center" android:text="Ещё нет аккаунта?" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_register"
-            style="@style/WearlyNewSecondary"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="8dp"
-            android:text="Создать аккаунт" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_register" style="@style/WearlyNewSecondary" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="8dp" android:text="Создать аккаунт" />
 
-        <TextView
-            style="@style/WearlyNewMuted"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:text="Твой гардероб всегда под рукой" />
+        <TextView style="@style/WearlyNewMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center" android:text="Твой гардероб всегда под рукой" />
 
     </LinearLayout>
 

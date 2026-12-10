@@ -85,7 +85,7 @@ class ProfileFragment :
                 db.getUser(userId)?.name ?: ""
             )
 
-            AlertDialog.Builder(requireContext())
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.WearlyChoiceDialog)
                 .setTitle("Изменение имени")
                 .setView(input)
                 .setNegativeButton("Отмена", null)
@@ -139,7 +139,7 @@ class ProfileFragment :
 
         click(R.id.btn_logout) {
 
-            AlertDialog.Builder(requireContext())
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.WearlyChoiceDialog)
                 .setTitle("Выход из аккаунта")
                 .setMessage("Вы действительно хотите выйти?")
                 .setNegativeButton("Отмена", null)
