@@ -1,17 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.WearlyPrototype" parent="Theme.Material3.DayNight.NoActionBar">
+
+    <style name="Theme.WearlyPrototype"
+        parent="Theme.Material3.Light.NoActionBar">
+
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+
         <item name="colorPrimary">@color/wearly_cocoa_primary</item>
         <item name="colorOnPrimary">@color/wearly_card</item>
         <item name="colorSecondary">@color/wearly_sand_soft</item>
         <item name="colorOnSecondary">@color/wearly_espresso_dark</item>
+
+        <item name="colorSurface">@color/wearly_card</item>
+        <item name="colorOnSurface">@color/wearly_espresso_dark</item>
+        <item name="colorOnSurfaceVariant">@color/wearly_mocha_muted</item>
+
+        <item name="colorControlActivated">@color/wearly_accent</item>
+        <item name="colorControlNormal">@color/wearly_mocha_muted</item>
+
+        <item name="android:textColorPrimary">@color/wearly_espresso_dark</item>
+        <item name="android:textColorSecondary">@color/wearly_mocha_muted</item>
+
         <item name="android:colorBackground">@color/wearly_background</item>
         <item name="android:windowBackground">@color/wearly_background</item>
         <item name="android:statusBarColor">@color/wearly_background</item>
         <item name="android:windowLightStatusBar">true</item>
+
+        <item name="android:navigationBarColor">@color/wearly_background</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
     </style>
 
-    <style name="WearlyNav" parent="Widget.Material3.Button.TextButton">
+    <style name="WearlyNav"
+        parent="Widget.Material3.Button.TextButton">
+
         <item name="android:minWidth">0dp</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:insetTop">0dp</item>
@@ -20,24 +43,39 @@
         <item name="android:paddingVertical">6dp</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
         <item name="android:textColor">@color/wearly_cocoa_pressed</item>
         <item name="cornerRadius">12dp</item>
         <item name="rippleColor">@color/wearly_sand_button</item>
+
     </style>
 
-    <style name="WearlyButtonPrimary" parent="Widget.Material3.Button">
+    <style name="WearlyButtonPrimary"
+        parent="Widget.Material3.Button">
+
         <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
         <item name="android:textColor">@color/wearly_card</item>
         <item name="backgroundTint">@color/wearly_cocoa_primary</item>
         <item name="cornerRadius">14dp</item>
+
     </style>
 
-    <style name="WearlyButtonSecondary" parent="Widget.Material3.Button.TonalButton">
+    <style name="WearlyButtonSecondary"
+        parent="Widget.Material3.Button.TonalButton">
+
         <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
         <item name="android:textColor">@color/wearly_cocoa_pressed</item>
         <item name="backgroundTint">@color/wearly_sand_button</item>
         <item name="cornerRadius">14dp</item>
+
     </style>
+
 </resources>

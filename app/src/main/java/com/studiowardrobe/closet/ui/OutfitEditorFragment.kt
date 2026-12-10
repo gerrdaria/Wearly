@@ -105,7 +105,7 @@ class OutfitEditorFragment :
                 clothingCard(clothing) {
 
 
-                    AlertDialog.Builder(requireContext())
+                    com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.WearlyChoiceDialog)
                         .setTitle("Убрать вещь?")
                         .setMessage(clothing.name)
                         .setNegativeButton("Отмена", null)
@@ -158,7 +158,10 @@ class OutfitEditorFragment :
                 wardrobe[index].id in draft
             }
 
-            AlertDialog.Builder(requireContext())
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(
+                requireContext(),
+                R.style.WearlyChoiceDialog
+            )
                 .setTitle("Выберите одежду")
                 .setMultiChoiceItems(
                     names,
@@ -279,7 +282,7 @@ class OutfitEditorFragment :
 
             deleteButton.setOnClickListener {
 
-                AlertDialog.Builder(requireContext())
+                com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.WearlyChoiceDialog)
                     .setTitle("Удалить образ?")
                     .setMessage(
                         "Образ также будет удалён из календаря"

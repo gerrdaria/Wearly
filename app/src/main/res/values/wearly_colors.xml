@@ -1,17 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <color name="wearly_background">#F7F3EE</color>
-    <color name="wearly_card">#FFFDF9</color>
-    <color name="wearly_sand_soft">#EDE4D8</color>
-    <color name="wearly_sand_button">#EAE0D2</color>
-    <color name="wearly_border_warm">#DFD3C3</color>
-    <color name="wearly_espresso_dark">#2C1E18</color>
-    <color name="wearly_cocoa_primary">#5C4033</color>
-    <color name="wearly_cocoa_pressed">#4A3529</color>
-    <color name="wearly_mocha_muted">#7A685C</color>
-    <color name="wearly_stroke_field">#8C6D53</color>
-    <color name="wearly_danger_bg">#F3E3DE</color>
-    <color name="wearly_danger_text">#8B3A2B</color>
+    <color name="wearly_background">#F2EFE6</color>
+    <color name="wearly_card">#FAF9F6</color>
+    <color name="wearly_sand_soft">#E7E4DE</color>
+    <color name="wearly_sand_button">#DCD9D2</color>
+    <color name="wearly_border_warm">#BDB9B1</color>
+
+    <color name="wearly_espresso_dark">#090909</color>
+    <color name="wearly_cocoa_primary">#343230</color>
+    <color name="wearly_cocoa_pressed">#242220</color>
+    <color name="wearly_mocha_muted">#595651</color>
+    <color name="wearly_stroke_field">#77736D</color>
+
+    <color name="wearly_danger_bg">#FAF9F6</color>
+    <color name="wearly_danger_text">#681610</color>
+
+    <color name="wearly_accent">#681610</color>
+    <color name="wearly_surface">#E7E4DE</color>
+    <color name="wearly_text_primary">#090909</color>
+    <color name="wearly_text_secondary">#595651</color>
+    <color name="wearly_accent_soft">#FAF9F6</color>
+    <color name="wearly_border">#681610</color>
+    <color name="wearly_white">#FFFDFC</color>
 
 </resources>

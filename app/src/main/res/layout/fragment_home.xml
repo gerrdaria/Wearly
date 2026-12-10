@@ -25,17 +25,20 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="serif"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.04"
+                android:maxLines="1"
+                android:ellipsize="end"
                 android:text="Wearly"
-                android:textColor="@color/wearly_cocoa_primary"
-                android:textSize="34sp" />
+                android:textColor="@color/wearly_espresso_dark"
+                android:textSize="32sp" />
 
             <ImageView
                 android:layout_width="42dp"
                 android:layout_height="42dp"
                 android:contentDescription="Логотип Wearly"
                 android:src="@drawable/ic_wearly"
-                android:tint="@color/wearly_cocoa_primary" />
+                android:tint="@color/wearly_espresso_dark" />
 
         </LinearLayout>
 
@@ -71,10 +74,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.08"
+                android:letterSpacing="0.06"
                 android:text="ТВОЙ ВИРТУАЛЬНЫЙ ГАРДЕРОБ"
                 android:textColor="@color/wearly_sand_soft"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/tv_home_stats"
@@ -82,10 +85,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:layout_marginBottom="16dp"
-                android:fontFamily="serif"
+                android:fontFamily="sans-serif-medium"
                 android:text="Вещей: 0&#10;Образов: 0"
                 android:textColor="@color/wearly_card"
-                android:textSize="26sp"
+                android:textSize="25sp"
                 android:lineSpacingExtra="6dp" />
 
             <com.google.android.material.button.MaterialButton

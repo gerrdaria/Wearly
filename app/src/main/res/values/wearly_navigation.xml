@@ -6,8 +6,10 @@
 
         <item name="android:textAllCaps">false</item>
         <item name="android:textSize">11sp</item>
-        <item name="android:textColor">@color/wearly_cocoa_primary</item>
+        <item name="android:textColor">@color/wearly_espresso_dark</item>
         <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:gravity">center</item>
         <item name="android:minWidth">0dp</item>
         <item name="android:minHeight">0dp</item>
@@ -23,7 +25,7 @@
         <item name="iconGravity">textTop</item>
         <item name="iconSize">24dp</item>
         <item name="iconPadding">5dp</item>
-        <item name="iconTint">@color/wearly_cocoa_primary</item>
+        <item name="iconTint">@color/wearly_espresso_dark</item>
 
     </style>
 

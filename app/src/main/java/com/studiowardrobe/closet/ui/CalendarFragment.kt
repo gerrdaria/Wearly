@@ -129,7 +129,7 @@ class CalendarFragment :
                 it.name
             }.toTypedArray()
 
-            AlertDialog.Builder(requireContext())
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.WearlyChoiceDialog)
                 .setTitle("Выберите образ")
                 .setItems(names) { _, position ->
 
